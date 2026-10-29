@@ -111,7 +111,9 @@ private:
         Microsoft::WRL::ComPtr<ID3D12Resource> cpInstanceBuffer; // UPLOAD
         Microsoft::WRL::ComPtr<ID3D12Resource> cpGeometryBuffer; // UPLOAD
         UINT64 tlasSize = 0;
-        UINT instanceCapacity = 0;
+        UINT instanceCapacity = 0;       // 入るインスタンスの数
+        UINT64 instanceBufferBytes = 0;  // cpInstanceBuffer の大きさ(バイト)
+        UINT64 geometryBufferBytes = 0;  // cpGeometryBuffer の大きさ(バイト)
         int tlasSrvIndex = -1;
         int geometrySrvIndex = -1;
     };

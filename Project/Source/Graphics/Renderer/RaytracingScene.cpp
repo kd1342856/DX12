@@ -496,14 +496,13 @@ void RaytracingScene::Build()
     // 2. TLASの入力(インスタンス)。BLASのアドレスを埋めてアップロードのバッファへ写す
     FrameResources& frame = m_frames[m_frameSlot];
     const UINT instanceCount = static_cast<UINT>(m_instanceDescs.size());
-    UINT64 instanceCapacity = frame.instanceCapacity;
-    UINT64 geometryCapacity = frame.instanceCapacity;
-    if (!EnsureBuffer(frame.cpInstanceBuffer, instanceCapacity, sizeof(D3D12_RAYTRACING_INSTANCE_DESC) * instanceCount, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_STATE_GENERIC_READ, L"TLASInstances") ||
-        !EnsureBuffer(frame.cpGeometryBuffer, geometryCapacity, sizeof(GeometryInfo) * instanceCount, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_STATE_GENERIC_READ, L"RaytracingGeometry"))
+    // 大きさはバイトで比べる(前は個数を渡していたので、毎フレーム作り直していた)
+    if (!EnsureBuffer(frame.cpInstanceBuffer, frame.instanceBufferBytes, sizeof(D3D12_RAYTRACING_INSTANCE_DESC) * instanceCount, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_STATE_GENERIC_READ, L"TLASInstances") ||
+        !EnsureBuffer(frame.cpGeometryBuffer, frame.geometryBufferBytes, sizeof(GeometryInfo) * instanceCount, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_STATE_GENERIC_READ, L"RaytracingGeometry"))
     {
         return;
     }
-    frame.instanceCapacity = static_cast<UINT>((std::min)(instanceCapacity / sizeof(D3D12_RAYTRACING_INSTANCE_DESC), geometryCapacity / sizeof(GeometryInfo)));
+    frame.instanceCapacity = static_cast<UINT>((std::min)(frame.instanceBufferBytes / sizeof(D3D12_RAYTRACING_INSTANCE_DESC), frame.geometryBufferBytes / sizeof(GeometryInfo)));
 
     D3D12_RAYTRACING_INSTANCE_DESC* pInstances = nullptr;
     frame.cpInstanceBuffer->Map(0, nullptr, reinterpret_cast<void**>(&pInstances));
