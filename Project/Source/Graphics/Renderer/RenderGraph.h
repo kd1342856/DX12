@@ -1,5 +1,6 @@
 #pragma once
 #include <functional>
+#include <initializer_list>
 #include <string>
 #include <vector>
 #include <d3d12.h>
@@ -32,23 +33,28 @@ public:
     };
 
     // パスを足す。usesは、実行の直前に遷移させておく資源と状態
-    void AddPass(const std::string& name, std::function<void()> execute, std::vector<ResourceUse> uses = {}, Profiling profiling = Profiling::CpuAndGpu);
+    // pName は文字列リテラルなど、Execute が終わるまで消えない文字列にする(写しを作らない)。
+    // uses は1本の配列にまとめて持ち、毎フレームのパスごとの確保をしない
+    void AddPass(const char* pName, std::function<void()> execute, std::initializer_list<ResourceUse> uses = {}, Profiling profiling = Profiling::CpuAndGpu);
 
     // 足した順に実行する。実行したら空になる(毎フレーム組み立て直す)
     void Execute();
 
     // 直前に実行したパスの名前(確認用)
-    const std::vector<std::string>& GetExecutedPassNames() const { return m_executedPassNames; }
+    const std::vector<const char*>& GetExecutedPassNames() const { return m_executedPassNames; }
 
 private:
     struct Pass
     {
-        std::string name;
+        const char* pName = nullptr;
         std::function<void()> execute;
-        std::vector<ResourceUse> uses;
+        uint32_t firstUse = 0;  // m_resourceUses の中での位置
+        uint32_t useCount = 0;
         Profiling profiling = Profiling::CpuAndGpu;
     };
 
+    // どれも clear で使い回す(毎フレーム組み立て直すが、確保は最初のフレームだけ)
     std::vector<Pass> m_passes;
-    std::vector<std::string> m_executedPassNames;
+    std::vector<ResourceUse> m_resourceUses;
+    std::vector<const char*> m_executedPassNames;
 };

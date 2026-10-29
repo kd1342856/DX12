@@ -95,7 +95,18 @@ private:
     struct CollisionPair {
         Entity a, b;
         bool operator<(const CollisionPair& o) const { if (a != o.a) return a < o.a; return b < o.b; }
+        bool operator==(const CollisionPair& other) const
+        {
+            return a == other.a && b == other.b;
+        }
     };
-    std::set<CollisionPair> m_prevCollisionPairs;
+    // 前のフレームと今のフレームの衝突の組。毎フレーム確保しないよう、配列を使い回して入れ替える
+    // (組の数は少ないので線形に探す)
+    std::vector<CollisionPair> m_prevCollisionPairs;
+    std::vector<CollisionPair> m_currentCollisionPairs;
+    // Solve の作業用。clear で使い回す
+    std::vector<Entity> m_dynamicEntities;
+    std::vector<Entity> m_allEntities;
+    std::vector<OctreeItem> m_potentialCollisions;
 };
 

@@ -18,6 +18,8 @@ public:
     ~OctreeNode() = default;
 
     void Clear();
+    // 子の節点は残したまま、入っている物だけを空にする(使い回すとき用。節点を確保し直さない)
+    void ClearItems();
     void Insert(const OctreeItem& item);
     void GetPotentialCollisions(const DirectX::BoundingBox& testAABB, std::vector<OctreeItem>& outItems) const;
     const DirectX::BoundingBox& GetRegion() const { return m_region; }
@@ -39,7 +41,10 @@ public:
     ~Octree() = default;
 
     void Build(const DirectX::BoundingBox& region, int maxDepth = 5);
+    bool IsBuilt() const { return m_root != nullptr; }
     void Clear();
+    // 節点は残したまま、入っている物だけを空にする(毎フレーム入れ直す動く物の木を使い回す)
+    void ClearItems();
     void Insert(const OctreeItem& item);
     void GetPotentialCollisions(const DirectX::BoundingBox& testAABB, std::vector<OctreeItem>& outItems) const;
 

@@ -67,6 +67,9 @@ private:
     std::shared_ptr<LightSystem>        m_spLightSystem;
     std::shared_ptr<SpotLightSystem>    m_spSpotLightSystem;
 
+    // Update の作業用(親のないオブジェクト)。毎フレーム確保しないよう使い回す
+    std::vector<std::shared_ptr<class GameObject>> m_rootObjects;
+
     // シャットダウンの二重アクセス防止フラグ
     static bool s_alive;
 

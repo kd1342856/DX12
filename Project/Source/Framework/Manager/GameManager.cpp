@@ -200,7 +200,9 @@ void GameManager::Update(float deltaTime, class Scene* pScene)
     }
 
     // Transform: ルートオブジェクトから階層更新
-    std::vector<std::shared_ptr<class GameObject>> roots;
+    // 配列は使い回す(毎フレーム確保しない)。中身はこの関数の最後で手放す
+    std::vector<std::shared_ptr<class GameObject>>& roots = m_rootObjects;
+    roots.clear();
     for (auto& obj : pScene->GetGameObjects()) {
         if (!obj->GetParent()) roots.push_back(obj);
     }
@@ -231,6 +233,9 @@ void GameManager::Update(float deltaTime, class Scene* pScene)
         PROFILE_CPU_SCOPE("ScriptSystem::PostUpdate");
         m_spScriptSystem->PostUpdate();
     }
+
+    // 消されたオブジェクトが次のフレームまで残らないよう、参照だけ手放す(領域は残る)
+    roots.clear();
 
     GetECS().FlushCommands();
 }

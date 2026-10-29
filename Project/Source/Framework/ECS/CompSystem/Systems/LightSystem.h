@@ -119,7 +119,10 @@ public:
     void Update(const Math::Vector3& viewerPos)
     {
         struct Candidate { float distSq; CBufferData::SpotLight data; Entity entity; bool castShadow; float outerRadians; };
-        std::vector<Candidate> candidates;
+        // 毎フレーム確保しないよう、配列を使い回す(メインスレッドからしか呼ばない)
+        static std::vector<Candidate> s_candidates;
+        std::vector<Candidate>& candidates = s_candidates;
+        candidates.clear();
         // 前露出: 物理単位の値に露出を掛けてから送る
         const float exposure = ShaderManager::Instance().GetExposure();
         candidates.reserve(m_entities.size());

@@ -921,7 +921,10 @@ void GameScene::UpdateLights(Entity cameraEntity)
 
     // 反射プローブ: 部屋ごとに1つ。箱は室内判定と同じ余白で広げ、壁や床の面が箱の内側に入るようにする
     {
-        std::vector<ReflectionProbes::Volume> volumes;
+        // 毎フレーム確保しないよう、配列を使い回す(メインスレッドからしか呼ばない)
+        static std::vector<ReflectionProbes::Volume> s_volumes;
+        std::vector<ReflectionProbes::Volume>& volumes = s_volumes;
+        volumes.clear();
         if (auto gs = GameSequence::GetInstance())
         {
             const float margin = lighting.IndoorMargin;

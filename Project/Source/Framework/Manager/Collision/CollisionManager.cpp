@@ -78,11 +78,20 @@ void CollisionManager::Solve(Scene* scene) {
         m_staticOctree.Build(DirectX::BoundingBox(Math::Vector3::Zero, Math::Vector3(5000, 5000, 5000)), 6);
         m_isStaticOctreeBuilt = true;
     }
-    m_dynamicOctree.Clear();
-    m_dynamicOctree.Build(DirectX::BoundingBox(Math::Vector3::Zero, Math::Vector3(5000, 5000, 5000)), 6);
+    // 動く物の木は節点を残したまま中身だけ空にして使い回す。毎フレーム作り直すと、入れるたびに節点を8つずつ確保する
+    if (!m_dynamicOctree.IsBuilt())
+    {
+        m_dynamicOctree.Build(DirectX::BoundingBox(Math::Vector3::Zero, Math::Vector3(5000, 5000, 5000)), 6);
+    }
+    else
+    {
+        m_dynamicOctree.ClearItems();
+    }
 
-    std::vector<Entity> dynamicEntities;
-    std::vector<Entity> allEntities;
+    std::vector<Entity>& dynamicEntities = m_dynamicEntities;
+    std::vector<Entity>& allEntities = m_allEntities;
+    dynamicEntities.clear();
+    allEntities.clear();
     bool staticAABBChanged = false;
 
     for (Entity entity = 0; entity < MAX_ENTITIES; ++entity) {
@@ -156,7 +165,8 @@ void CollisionManager::Solve(Scene* scene) {
         }
     }
 
-    std::set<CollisionPair> currentCollisionPairs;
+    std::vector<CollisionPair>& currentCollisionPairs = m_currentCollisionPairs;
+    currentCollisionPairs.clear();
 
     auto checkCollision = [&](Entity entityA, CollisionShape* shapeA, Entity entityB, CollisionShape* shapeB) {
         if (entityA == entityB) return;
@@ -192,8 +202,8 @@ void CollisionManager::Solve(Scene* scene) {
             CollisionPair pair;
             pair.a = std::min(entityA, entityB);
             pair.b = std::max(entityA, entityB);
-            if (currentCollisionPairs.find(pair) != currentCollisionPairs.end()) return;
-            currentCollisionPairs.insert(pair);
+            if (std::find(currentCollisionPairs.begin(), currentCollisionPairs.end(), pair) != currentCollisionPairs.end()) return;
+            currentCollisionPairs.push_back(pair);
 
             if (!shapeA->m_isTrigger && !shapeB->m_isTrigger) {
                 auto* pRootTransA = ecs.TryGetComponent<TransformData>(rootA);
@@ -219,7 +229,7 @@ void CollisionManager::Solve(Scene* scene) {
 
             bool aIsTrigger = shapeA->m_isTrigger;
             bool bIsTrigger = shapeB->m_isTrigger;
-            bool wasColliding = m_prevCollisionPairs.find(pair) != m_prevCollisionPairs.end();
+            bool wasColliding = std::find(m_prevCollisionPairs.begin(), m_prevCollisionPairs.end(), pair) != m_prevCollisionPairs.end();
 
             if (aIsTrigger || bIsTrigger) {
                 if (!wasColliding) {
@@ -245,7 +255,8 @@ void CollisionManager::Solve(Scene* scene) {
         auto& colDataA = ecs.GetComponent<ColliderData>(entityA);
         for (auto& shapeA : colDataA.m_shapes) {
             if (!shapeA) continue;
-            std::vector<OctreeItem> potentialCollisions;
+            std::vector<OctreeItem>& potentialCollisions = m_potentialCollisions;
+            potentialCollisions.clear();
             m_staticOctree.GetPotentialCollisions(shapeA->m_worldAABB, potentialCollisions);
             m_dynamicOctree.GetPotentialCollisions(shapeA->m_worldAABB, potentialCollisions);
 
@@ -257,7 +268,7 @@ void CollisionManager::Solve(Scene* scene) {
     }
 
     for (const auto& pair : m_prevCollisionPairs) {
-        if (currentCollisionPairs.find(pair) == currentCollisionPairs.end()) {
+        if (std::find(currentCollisionPairs.begin(), currentCollisionPairs.end(), pair) == currentCollisionPairs.end()) {
             auto objA = scene->GetGameObject(pair.a);
             auto objB = scene->GetGameObject(pair.b);
             if (objA && objB) {
@@ -281,7 +292,8 @@ void CollisionManager::Solve(Scene* scene) {
         }
     }
 
-    m_prevCollisionPairs = currentCollisionPairs;
+    // 入れ替えるだけにして、組のコピーを作らない(今の組の配列は次のフレームの頭で空にする)
+    m_prevCollisionPairs.swap(currentCollisionPairs);
 }
 RaycastHit CollisionManager::Raycast(const Math::Vector3& origin, const Math::Vector3& direction, float maxDistance, uint32_t collisionMask) {
     RaycastHit hitResult;

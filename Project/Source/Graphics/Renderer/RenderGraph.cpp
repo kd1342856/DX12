@@ -2,14 +2,15 @@
 #include "RenderGraph.h"
 #include "../../Framework/DirectX/Utility/Profiler.h"
 
-void RenderGraph::AddPass(const std::string& name, std::function<void()> execute, std::vector<ResourceUse> uses, Profiling profiling)
+void RenderGraph::AddPass(const char* pName, std::function<void()> execute, std::initializer_list<ResourceUse> uses, Profiling profiling)
 {
-    Pass pass;
-    pass.name = name;
+    Pass& pass = m_passes.emplace_back();
+    pass.pName = pName;
     pass.execute = std::move(execute);
-    pass.uses = std::move(uses);
+    pass.firstUse = static_cast<uint32_t>(m_resourceUses.size());
+    pass.useCount = static_cast<uint32_t>(uses.size());
     pass.profiling = profiling;
-    m_passes.push_back(std::move(pass));
+    m_resourceUses.insert(m_resourceUses.end(), uses.begin(), uses.end());
 }
 
 void RenderGraph::Execute()
@@ -20,10 +21,11 @@ void RenderGraph::Execute()
 
     for (Pass& pass : m_passes)
     {
-        m_executedPassNames.push_back(pass.name);
+        m_executedPassNames.push_back(pass.pName);
         // 宣言した資源を、パスの前に必要な状態にしておく
-        for (const ResourceUse& use : pass.uses)
+        for (uint32_t useIndex = pass.firstUse; useIndex < pass.firstUse + pass.useCount; ++useIndex)
         {
+            const ResourceUse& use = m_resourceUses[useIndex];
             if (use.pResource)
             {
                 pContext->TransitionResource(use.pResource, use.state);
@@ -33,8 +35,8 @@ void RenderGraph::Execute()
 
         if (pass.profiling == Profiling::CpuAndGpu)
         {
-            PROFILE_CPU_SCOPE(pass.name);
-            PROFILE_GPU_SCOPE(device.GetCmdList(), pass.name);
+            PROFILE_CPU_SCOPE(pass.pName);
+            PROFILE_GPU_SCOPE(device.GetCmdList(), pass.pName);
             pass.execute();
         }
         else
@@ -43,4 +45,5 @@ void RenderGraph::Execute()
         }
     }
     m_passes.clear();
+    m_resourceUses.clear();
 }

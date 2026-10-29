@@ -18,6 +18,18 @@ void OctreeNode::Clear() {
     }
 }
 
+void OctreeNode::ClearItems()
+{
+    m_items.clear();
+    for (int childIndex = 0; childIndex < 8; ++childIndex)
+    {
+        if (m_children[childIndex])
+        {
+            m_children[childIndex]->ClearItems();
+        }
+    }
+}
+
 void OctreeNode::Split() {
     Math::Vector3 center = m_region.Center;
     Math::Vector3 extents = Math::Vector3(m_region.Extents.x * 0.5f, m_region.Extents.y * 0.5f, m_region.Extents.z * 0.5f);
@@ -112,6 +124,14 @@ void Octree::Build(const BoundingBox& region, int maxDepth) {
 void Octree::Clear() {
     if (m_root) {
         m_root->Clear();
+    }
+}
+
+void Octree::ClearItems()
+{
+    if (m_root)
+    {
+        m_root->ClearItems();
     }
 }
 

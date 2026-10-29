@@ -36,7 +36,9 @@ public:
 	const std::vector<BoneInfo>& GetBones() const { return m_bones; }
 	const std::unordered_map<std::string, int>& GetBoneMap() const { return m_boneNameToIndex; }
 
-	std::vector<Math::Matrix> GetBoneMatrices() const;
+	// 骨の行列を今のポーズで計算し、このモデルが持つ配列で返す(次に呼ぶと中身が書き換わる)。
+	// 毎フレームの確保をしないため。メインスレッドから呼ぶこと
+	const std::vector<Math::Matrix>& GetBoneMatrices() const;
 	std::vector<Node>& GetNodesRef() { return m_nodes; }
 	std::vector<BoneInfo>& GetBonesRef() { return m_bones; }
 	std::unordered_map<std::string, int>& GetBoneMapRef() { return m_boneNameToIndex; }
@@ -77,6 +79,10 @@ private:
 	std::vector<BoneInfo> m_bones;
 	std::unordered_map<std::string, int> m_boneNameToIndex;
 	std::vector<AnimationData> m_animations;
+
+	// GetBoneMatrices の結果と作業用(使い回す)
+	mutable std::vector<Math::Matrix> m_globalTransformScratch;
+	mutable std::vector<Math::Matrix> m_boneMatrices;
 
 	mutable bool m_localBoundsComputed = false;
 	mutable DirectX::BoundingBox m_localBounds;

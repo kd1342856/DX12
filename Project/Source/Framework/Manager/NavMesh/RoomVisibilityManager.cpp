@@ -173,7 +173,8 @@ bool RoomVisibilityManager::IsDoorOpen(const DoorLink& link) const
 void RoomVisibilityManager::UpdateVisibleRooms(const Math::Vector3& viewerPos)
 {
     RebuildRoomGraphIfNeeded();
-    m_visibleRoomIndices.clear();
+    // 大きさが同じなら確保し直さない
+    m_isRoomVisible.assign(m_rooms.size(), 0);
 
     int currentRoom = -1;
     for (size_t i = 0; i < m_rooms.size(); ++i)
@@ -194,7 +195,7 @@ void RoomVisibilityManager::UpdateVisibleRooms(const Math::Vector3& viewerPos)
     }
 
     m_allVisible = false;
-    m_visibleRoomIndices.insert(currentRoom);
+    m_isRoomVisible[currentRoom] = 1;
     for (int adj : m_adjacency[currentRoom])
     {
         auto it = m_edgeDoors.find(EdgeKey(currentRoom, adj));
@@ -204,7 +205,10 @@ void RoomVisibilityManager::UpdateVisibleRooms(const Math::Vector3& viewerPos)
                 if (IsDoorOpen(link)) { passable = true; break; }
             }
         }
-        if (passable) m_visibleRoomIndices.insert(adj);
+        if (passable && adj >= 0 && adj < static_cast<int>(m_isRoomVisible.size()))
+        {
+            m_isRoomVisible[adj] = 1;
+        }
     }
 }
 
@@ -233,7 +237,10 @@ bool RoomVisibilityManager::IsMeshInVisibleRoom(Mesh* pMesh, const Math::Matrix&
 
     for (int roomIdx : it->second)
     {
-        if (m_visibleRoomIndices.count(roomIdx) != 0) return true;
+        if (roomIdx >= 0 && roomIdx < static_cast<int>(m_isRoomVisible.size()) && m_isRoomVisible[roomIdx])
+        {
+            return true;
+        }
     }
     return false;
 }

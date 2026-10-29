@@ -246,11 +246,18 @@ void Player::UpdateItemIcons()
 void Player::SyncItemOrder()
 {
     // 捨てた等で所持していないもの・重複を詰め、シーンから読んだ初期所持品など未登録のものを既定順で末尾に足す
-    std::vector<Item> kept;
-    for (Item item : m_itemOrder) {
-        if (HasItem(item) && std::find(kept.begin(), kept.end(), item) == kept.end()) kept.push_back(item);
+    // 毎フレーム呼ばれるので、新しい配列を作らずにその場で詰める(前から順に、残すものだけを書き戻す)
+    size_t keptCount = 0;
+    for (size_t readIndex = 0; readIndex < m_itemOrder.size(); ++readIndex)
+    {
+        const Item item = m_itemOrder[readIndex];
+        const auto keptEnd = m_itemOrder.begin() + keptCount;
+        if (HasItem(item) && std::find(m_itemOrder.begin(), keptEnd, item) == keptEnd)
+        {
+            m_itemOrder[keptCount++] = item;
+        }
     }
-    m_itemOrder = std::move(kept);
+    m_itemOrder.resize(keptCount);
     for (Item item : { Item::Incense, Item::Amulet, Item::FlashLight }) {
         if (HasItem(item) && std::find(m_itemOrder.begin(), m_itemOrder.end(), item) == m_itemOrder.end()) {
             m_itemOrder.push_back(item);

@@ -60,7 +60,8 @@ private:
     // EdgeKey(i,j) -> その間の出入口（該当するものが見つかったエッジのみ）。襖は左右2枚あるので複数持ち、どれか1枚でも開いていれば通れる扱い
     std::unordered_map<uint64_t, std::vector<DoorLink>> m_edgeDoors;
     std::unordered_map<Mesh*, std::vector<int>> m_meshRoomIndices; // 空 = どの部屋にも割り当てられなかった
-    std::unordered_set<int> m_visibleRoomIndices;
+    // 部屋ごとに、今見えているか(m_rooms と同じ並び)。毎フレームの確保をしないよう、値だけ書き換える
+    std::vector<uint8_t> m_isRoomVisible;
     bool m_graphBuilt = false;
     bool m_allVisible = true; // UpdateVisibleRoomsがカメラを既知の部屋の中に見つけるまではtrue
 };

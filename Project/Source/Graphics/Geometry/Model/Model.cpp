@@ -84,9 +84,11 @@ bool ModelData::IsNodeAnimated(const std::string& nodeName) const
 	return m_animatedNodeNames.count(nodeName) != 0;
 }
 
-std::vector<Math::Matrix> ModelData::GetBoneMatrices() const
+const std::vector<Math::Matrix>& ModelData::GetBoneMatrices() const
 {
-	std::vector<Math::Matrix> globalTransforms(m_nodes.size());
+	// 毎フレーム何度も呼ばれるので、配列はこのモデルが持つものを使い回す(呼ぶたびに計算し直す)
+	std::vector<Math::Matrix>& globalTransforms = m_globalTransformScratch;
+	globalTransforms.resize(m_nodes.size());
 	for (int i = 0; i < (int)m_nodes.size(); ++i)
 	{
 		Math::Matrix localMat = m_nodes[i].localTransform;
@@ -105,7 +107,8 @@ std::vector<Math::Matrix> ModelData::GetBoneMatrices() const
 	// 	globalInverseRoot = globalTransforms[0].Invert();
 	// }
 
-	std::vector<Math::Matrix> boneMatrices(m_bones.size());
+	std::vector<Math::Matrix>& boneMatrices = m_boneMatrices;
+	boneMatrices.resize(m_bones.size());
 	for (int i = 0; i < (int)m_bones.size(); ++i)
 	{
 		int nodeIndex = m_bones[i].nodeIndex;
