@@ -124,22 +124,35 @@ void Application::Execute()
 	// ゲームループ
 	while (true)
 	{
-		if (!m_window.ProcessMessage())
+		bool isRunning = false;
+		{
+			// ウィンドウのメッセージ処理(ウィンドウの移動・大きさの変更の間などは、ここで止まる)
+			PROFILE_CPU_SCOPE("ProcessMessage");
+			isRunning = m_window.ProcessMessage();
+		}
+		if (!isRunning)
 			break;
 
 		GameTimer::Instance().Update();
 
-		// AudioManager 
-		AudioManager::Instance().Update();
+		// AudioManager
+		{
+			PROFILE_CPU_SCOPE("AudioManager::Update");
+			AudioManager::Instance().Update();
+		}
 
 		// SetWindowText forces a non-client repaint, so do it once per second only.
 		if (GameTimer::Instance().IsFpsUpdated())
 		{
+			PROFILE_CPU_SCOPE("UpdateWindowTitle");
 			GameTimer::Instance().UpdateWindowTitle(m_window.GetWndHandle(), L"Haihu");
 		}
 
 		// 前のフレームのコマンドを積み終えた後、次のフレームを積み始める前に差し替える
-		ShaderHotReload::Instance().Update();
+		{
+			PROFILE_CPU_SCOPE("ShaderHotReload::Update");
+			ShaderHotReload::Instance().Update();
+		}
 
 		GDF::Instance().BeginFrame();
 
@@ -157,16 +170,24 @@ void Application::Execute()
 			PROFILE_CPU_SCOPE("SceneManager::Update");
 			SceneManager::Instance().Update();
 		}
-		SceneManager::Instance().DrawFade();
-		// シェーダーのコンパイルエラーは、エディターを閉じていてもプレイ中でも画面の隅に出す
-		ShaderReloadPanel::DrawErrorNotice();
-		// Undo/Redoのショートカット(Ctrl+Z・Ctrl+Y)と、戻したときの知らせ
-		EditHistory::Instance().Update();
-		// 保存していない変更の確認と、ゲームと同じ見え方への切り替え(F4)
-		UnsavedChanges::Update();
-		GameLookPreview::Update();
+		{
+			// フェードとエディターの道具(区間の外で時間を使っていないかを見るため、まとめて測る)
+			PROFILE_CPU_SCOPE("FadeAndEditorTools");
+			SceneManager::Instance().DrawFade();
+			// シェーダーのコンパイルエラーは、エディターを閉じていてもプレイ中でも画面の隅に出す
+			ShaderReloadPanel::DrawErrorNotice();
+			// Undo/Redoのショートカット(Ctrl+Z・Ctrl+Y)と、戻したときの知らせ
+			EditHistory::Instance().Update();
+			// 保存していない変更の確認と、ゲームと同じ見え方への切り替え(F4)
+			UnsavedChanges::Update();
+			GameLookPreview::Update();
+		}
 
-		GDF::Instance().EndFrame();
+		{
+			// ImGuiの描画、コマンドの実行、Present(Presentはさらに中で測っている)
+			PROFILE_CPU_SCOPE("GDF::EndFrame");
+			GDF::Instance().EndFrame();
+		}
 	}
 
 	ShaderHotReload::Instance().Terminate();

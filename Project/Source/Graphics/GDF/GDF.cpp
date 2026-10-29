@@ -14,6 +14,8 @@ bool GDF::Init(HWND hwnd, int width, int height)
 void GDF::BeginFrame()
 {
 	Profiler::Instance().BeginCPUFrame();
+	// ここから先(大きさと画質の反映、アップロード、GPU待ち、入力、ImGuiの開始)は新しいフレームの時間に入れる
+	PROFILE_CPU_SCOPE("GDF::BeginFrame");
 
 	// ウィンドウの大きさや画質設定が変わっていれば、このフレームのコマンドを記録する前に
 	// スワップチェーンと画面の大きさのRTを作り直す(それぞれの中でGPUの処理を待つ)
