@@ -6,6 +6,8 @@ Tracy Profiler のクライアント(ゲームに組み込む側)のフォルダ
 リポジトリの public/ 以下(TracyClient.cpp、tracy/、client/、common/、libbacktrace/)と LICENSE をそのまま置いています。
 ビルドするのは TracyClient.cpp だけです(ほかの .cpp はこのファイルから #include されます)。プリコンパイル済みヘッダーと
 Pch.h の強制インクルードは、このファイルだけ外しています(windows.h より先に winsock2.h を読む必要があるため)。
+Debug 構成でも、このファイルだけデバッグ情報を /Zi にしています。既定の /ZI(エディット コンティニュ)では __LINE__ が
+定数にならず、client/windows/TracyETW.cpp の constexpr でコンパイルエラーになるためです。
 
 プロジェクトの定義:
   TRACY_ENABLE         … Tracy を有効にする。外すと Tracy の呼び出しはすべて空になり、TracyClient.cpp も空になる
