@@ -74,6 +74,10 @@ public:
     // ゴーストがドア・襖の板にだけはぶつからないようにするのに使う(壁には今まで通りぶつかる)
     std::shared_ptr<const std::unordered_set<std::string>> m_ignoreMeshNodes;
 
+    // メッシュでない静的な当たり判定(小物の家具の箱など)と当たらない。ゴーストが家具をすり抜けるのに使う
+    // (経路が家具を避けないので、当たると引っかかる)
+    bool m_ignoreStaticPrimitives = false;
+
     virtual void UpdateWorldAABB(const Math::Matrix& world) = 0;
 	virtual void DrawDebug(const Math::Matrix& worldMatrix, uint32_t color) = 0;
 };

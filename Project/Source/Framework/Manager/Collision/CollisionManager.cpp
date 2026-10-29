@@ -179,6 +179,14 @@ void CollisionManager::Solve(Scene* scene) {
         auto& colDataA = ecs.GetComponent<ColliderData>(entityA);
         auto& colDataB = ecs.GetComponent<ColliderData>(entityB);
 
+        // メッシュでない静的な当たり判定(小物の家具の箱)を無視する形(ゴースト)は、それとは当たらない
+        const bool isStaticPrimitiveA = colDataA.m_isStatic && shapeA->GetShapeId() != CollisionShape::Mesh;
+        const bool isStaticPrimitiveB = colDataB.m_isStatic && shapeB->GetShapeId() != CollisionShape::Mesh;
+        if ((isStaticPrimitiveB && shapeA->m_ignoreStaticPrimitives) || (isStaticPrimitiveA && shapeB->m_ignoreStaticPrimitives))
+        {
+            return;
+        }
+
         CollisionResult result;
         bool isHit = false;
         bool swapped = false;

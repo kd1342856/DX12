@@ -63,6 +63,28 @@ void GhostAI::Start()
         findAnimEntity(m_pGameObject);
     }
 
+    // 小物の家具の箱はすり抜ける(経路が家具を避けないので、当たると引っかかる)。
+    // EnsurePropBoxes でも立てるが、そちらは家具の準備ができるまで遅れるので、最初から立てておく
+    std::function<void(GameObject*)> ignoreProps = [&](GameObject* obj) {
+        if (auto* pCol = ecs.TryGetComponent<ColliderData>(obj->GetEntityID()))
+        {
+            for (auto& shape : pCol->m_shapes)
+            {
+                if (shape)
+                {
+                    shape->m_ignoreStaticPrimitives = true;
+                }
+            }
+        }
+        for (auto& child : obj->GetChildren())
+        {
+            ignoreProps(child.get());
+        }
+    };
+    if (m_pGameObject) {
+        ignoreProps(m_pGameObject);
+    }
+
     m_playerEntity = FindPlayerEntity();
     EnsureHouseBounds();
     EnsureStairsRoom();
@@ -490,7 +512,15 @@ void GhostAI::EnsurePropBoxes(float deltaTime)
         }
         std::function<void(GameObject*)> applyIgnore = [&](GameObject* o) {
             if (auto* pCol = ecs.TryGetComponent<ColliderData>(o->GetEntityID())) {
-                for (auto& shape : pCol->m_shapes) if (shape) shape->m_ignoreMeshNodes = doorNodes;
+                for (auto& shape : pCol->m_shapes)
+                {
+                    if (shape)
+                    {
+                        shape->m_ignoreMeshNodes = doorNodes;
+                        // 小物の家具の箱もすり抜ける(経路が家具を避けないので、当たると引っかかる)
+                        shape->m_ignoreStaticPrimitives = true;
+                    }
+                }
             }
             for (auto& child : o->GetChildren()) applyIgnore(child.get());
         };

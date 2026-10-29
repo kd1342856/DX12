@@ -149,6 +149,105 @@ static void GetCapsulePoints(const CollisionShapeCapsule *cap,
   p2 = Math::Vector3::Transform(localP2, world);
 }
 
+// カプセル(線分 p1-p2 と半径)と箱の判定。outPush はカプセルを箱の外へ出す向き(ワールド)。
+// 当たっているかは線分と箱の一番近い距離で決め、押し出しは箱の軸のうち一番浅い向きにする
+// (横から歩いて当たったときに、家具の上へ押し上げないように)
+static bool CheckCapsuleVsBox(const Math::Vector3& p1, const Math::Vector3& p2, float radius,
+                              const Math::Vector3& boxOffset, const Math::Vector3& extents,
+                              const Math::Matrix& boxWorld, Math::Vector3& outPush)
+{
+    const Math::Matrix invBoxWorld = boxWorld.Invert();
+    const Math::Vector3 localP1 = Math::Vector3::Transform(p1, invBoxWorld) - boxOffset;
+    const Math::Vector3 localP2 = Math::Vector3::Transform(p2, invBoxWorld) - boxOffset;
+
+    // 線分の上の点から箱までの距離(ワールド)。箱は凸なので、線分に沿って下に凸になり、三分探索で最小が求まる
+    auto distanceSqToBox = [&](float t)
+    {
+        const Math::Vector3 pointLocal = Math::Vector3::Lerp(localP1, localP2, t);
+        const Math::Vector3 closestLocal(
+            std::clamp(pointLocal.x, -extents.x, extents.x),
+            std::clamp(pointLocal.y, -extents.y, extents.y),
+            std::clamp(pointLocal.z, -extents.z, extents.z));
+        const Math::Vector3 diffWorld = Math::Vector3::TransformNormal(pointLocal - closestLocal, boxWorld);
+        return diffWorld.LengthSquared();
+    };
+    float low = 0.0f;
+    float high = 1.0f;
+    for (int iteration = 0; iteration < 32; ++iteration)
+    {
+        const float third1 = low + (high - low) / 3.0f;
+        const float third2 = high - (high - low) / 3.0f;
+        if (distanceSqToBox(third1) < distanceSqToBox(third2))
+        {
+            high = third2;
+        }
+        else
+        {
+            low = third1;
+        }
+    }
+    if (distanceSqToBox((low + high) * 0.5f) > radius * radius)
+    {
+        return false;
+    }
+
+    // 箱の軸ごとに、カプセルを外へ出すのに要る距離を比べる(箱の拡大縮小に合わせて半径も箱の空間へ直す)
+    const Math::Vector3 axisScale(boxWorld.Right().Length(), boxWorld.Up().Length(), boxWorld.Backward().Length());
+    const float pointsA[3] = { localP1.x, localP1.y, localP1.z };
+    const float pointsB[3] = { localP2.x, localP2.y, localP2.z };
+    const float halfSizes[3] = { extents.x, extents.y, extents.z };
+    const float scales[3] = { axisScale.x, axisScale.y, axisScale.z };
+    float bestDepthWorld = FLT_MAX;
+    Math::Vector3 pushLocal = Math::Vector3::Zero;
+    for (int axisIndex = 0; axisIndex < 3; ++axisIndex)
+    {
+        const float localRadius = (scales[axisIndex] > 1e-6f) ? radius / scales[axisIndex] : radius;
+        const float capsuleMin = (std::min)(pointsA[axisIndex], pointsB[axisIndex]) - localRadius;
+        const float capsuleMax = (std::max)(pointsA[axisIndex], pointsB[axisIndex]) + localRadius;
+        // + の向きに出すときと、- の向きに出すときの距離
+        const float depthPositive = halfSizes[axisIndex] - capsuleMin;
+        const float depthNegative = capsuleMax + halfSizes[axisIndex];
+        const float signedDepth = (depthPositive < depthNegative) ? depthPositive : -depthNegative;
+        const float depthWorld = std::abs(signedDepth) * scales[axisIndex];
+        if (depthWorld < bestDepthWorld)
+        {
+            bestDepthWorld = depthWorld;
+            pushLocal = Math::Vector3::Zero;
+            (&pushLocal.x)[axisIndex] = signedDepth;
+        }
+    }
+    outPush = Math::Vector3::TransformNormal(pushLocal, boxWorld);
+    return true;
+}
+
+// 球と箱。outPush は球を箱の外へ出す向き(ワールド)
+static bool CheckSphereVsBoxShape(const CollisionShapeSphere* pSphere, const Math::Matrix& sphereWorld,
+                                  const CollisionShapeBox* pBox, const Math::Matrix& boxWorld, Math::Vector3& outPush)
+{
+    const Math::Vector3 center = Math::Vector3::Transform(pSphere->m_offset, sphereWorld);
+    const Math::Vector3 extents(pBox->m_width * 0.5f, pBox->m_height * 0.5f, pBox->m_depth * 0.5f);
+    return CheckSphereVsBox(center, pSphere->radius, pBox->m_offset, extents, boxWorld, outPush);
+}
+
+// カプセルか球(moving)と箱(box)。outPush は moving を箱の外へ出す向き
+static bool CheckPrimitiveVsBox(const CollisionShape* pMoving, const Math::Matrix& movingWorld,
+                                const CollisionShapeBox* pBox, const Math::Matrix& boxWorld, Math::Vector3& outPush)
+{
+    if (pMoving->GetShapeId() == CollisionShape::ShapeId::Capsule)
+    {
+        const auto* pCapsule = static_cast<const CollisionShapeCapsule*>(pMoving);
+        Math::Vector3 p1, p2;
+        GetCapsulePoints(pCapsule, movingWorld, p1, p2);
+        const Math::Vector3 extents(pBox->m_width * 0.5f, pBox->m_height * 0.5f, pBox->m_depth * 0.5f);
+        return CheckCapsuleVsBox(p1, p2, pCapsule->radius, pBox->m_offset, extents, boxWorld, outPush);
+    }
+    if (pMoving->GetShapeId() == CollisionShape::ShapeId::Sphere)
+    {
+        return CheckSphereVsBoxShape(static_cast<const CollisionShapeSphere*>(pMoving), movingWorld, pBox, boxWorld, outPush);
+    }
+    return false;
+}
+
 //===================================================
 // (図形A, 行列A, 図形B, 行列B を渡して交差しているか判定する)
 //===================================================
@@ -380,6 +479,31 @@ bool CheckCollisionShape(CollisionResult& result,
       }
       result.isHit = true;
       result.pushVector = totalPush;
+      return true;
+    }
+  }
+
+  // メッシュでない形どうし(プレイヤーのカプセルと小物の箱など)。押し出しは A を B の外へ出す向き。
+  // 前はメッシュとの組しか判定しておらず、小物の箱には当たらずにすり抜けていた。
+  // カプセル・球どうしは判定しない(プレイヤーとゴーストが押し合わないように、今までどおり)
+  if (typeB == CollisionShape::ShapeId::Box && typeA != CollisionShape::ShapeId::Box)
+  {
+    Math::Vector3 push;
+    if (CheckPrimitiveVsBox(shapeA, worldA, static_cast<const CollisionShapeBox*>(shapeB), worldB, push))
+    {
+      result.isHit = true;
+      result.pushVector = push;
+      return true;
+    }
+  }
+  else if (typeA == CollisionShape::ShapeId::Box && typeB != CollisionShape::ShapeId::Box)
+  {
+    Math::Vector3 push;
+    if (CheckPrimitiveVsBox(shapeB, worldB, static_cast<const CollisionShapeBox*>(shapeA), worldA, push))
+    {
+      // B を A の外へ出す向きなので、A を動かす向きに直す
+      result.isHit = true;
+      result.pushVector = -push;
       return true;
     }
   }
