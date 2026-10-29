@@ -72,9 +72,30 @@ Profiler::ScopeName& Profiler::FindOrAddName(const ScopeSite& site, std::string_
 }
 
 // ---------------------------------------------------------------
+// 描画の内訳
+// ---------------------------------------------------------------
+void Profiler::AddDrawCall(std::string_view name, uint32_t instanceCount)
+{
+    m_drawCallCount++;
+    m_instanceCount += instanceCount;
+
+    static ScopeSite s_drawCallSite{ __FILE__, __FUNCTION__, static_cast<uint32_t>(__LINE__) };
+    ScopeName& scopeName = FindOrAddName(s_drawCallSite, name, true);
+    if (scopeName.drawFrameStamp != m_cpuFrameStamp)
+    {
+        scopeName.drawFrameStamp = m_cpuFrameStamp;
+        scopeName.drawIndex = static_cast<uint32_t>(m_drawCallBreakdown.size());
+        m_drawCallBreakdown.push_back({ scopeName.pName, 0, 0 });
+    }
+    DrawCallBreakdownEntry& entry = m_drawCallBreakdown[scopeName.drawIndex];
+    entry.drawCount++;
+    entry.instanceCount += instanceCount;
+}
+
+// ---------------------------------------------------------------
 // CPU区間計測
 // ---------------------------------------------------------------
-void Profiler::AddCPUTiming(ScopeName& name, float ms)
+void Profiler::AddCPUTiming(ScopeName& name, float ms, uint32_t allocCount)
 {
     // 集計用の配列はメインスレッドでしか触らない。ジョブの中などの区間はTracyでだけ見る
     if (!Thread::IsMainThread())
@@ -90,6 +111,7 @@ void Profiler::AddCPUTiming(ScopeName& name, float ms)
         m_cpuTimings.push_back({ name.pName, 0.0f, 0.0f, &name });
     }
     m_cpuTimings[name.cpuTimingIndex].ms += ms;
+    m_cpuTimings[name.cpuTimingIndex].allocCount += allocCount;
 }
 
 void Profiler::UpdateTimingAverage(ScopeTiming& timing, float& avgMs)
@@ -145,13 +167,14 @@ int Profiler::BeginCPUNode(ScopeName& name)
     return nodeIndex;
 }
 
-void Profiler::EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms)
+void Profiler::EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms, uint32_t allocCount)
 {
     if (nodeIndex < 0 || frameStamp != m_cpuFrameStamp || nodeIndex >= static_cast<int>(m_cpuTree.size()))
     {
         return;
     }
     m_cpuTree[nodeIndex].ms += ms;
+    m_cpuTree[nodeIndex].allocCount += allocCount;
     // 閉じ忘れがあっても崩れないよう、この区間まで閉じる
     while (!m_cpuOpenNodes.empty())
     {
@@ -215,6 +238,7 @@ void Profiler::InitGPU(ID3D12Device* pDevice, ID3D12CommandQueue* pQueue, uint32
     m_cpuTree.reserve(256);
     m_lastCPUTree.reserve(256);
     m_cpuOpenNodes.reserve(64);
+    m_drawCallBreakdown.reserve(256);
 
     // フレーム全体のGPU時間は、ほかの区間と同じ仕組みで1つ目の区間として測る
     static ScopeSite s_gpuFrameSite{ __FILE__, __FUNCTION__, static_cast<uint32_t>(__LINE__) };
@@ -470,6 +494,14 @@ void Profiler::BeginCPUFrame()
 
     AddFrameTime(frameMs);
     m_lastFrameMs = frameMs;
+
+    // 直前の1フレームの確保の回数(BeginCPUFrame はメインスレッドから呼ぶ)
+    const uint64_t mainThreadAllocs = AllocationCounter::GetThreadCount();
+    const uint64_t totalAllocs = AllocationCounter::GetTotalCount();
+    m_lastFrameMainThreadAllocs = static_cast<uint32_t>(mainThreadAllocs - m_frameStartMainThreadAllocs);
+    m_lastFrameTotalAllocs = static_cast<uint32_t>(totalAllocs - m_frameStartTotalAllocs);
+    m_frameStartMainThreadAllocs = mainThreadAllocs;
+    m_frameStartTotalAllocs = totalAllocs;
 
     m_statsFrameMs[m_statsFrameIndex] = frameMs;
     m_statsFrameIndex = (m_statsFrameIndex + 1) % kFrameStatsWindowSize;

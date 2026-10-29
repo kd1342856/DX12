@@ -66,6 +66,7 @@ private:
         double cpuSumMs = 0.0;
         float cpuMaxMs = 0.0f;
         int cpuFrames = 0;
+        uint64_t cpuAllocSum = 0;  // 区間の中の operator new の回数の合計(内側の区間の分も含む)
     };
 
     // 1フレームぶんの記録
@@ -76,6 +77,8 @@ private:
         float gpuFrameMs;  // GPUの時間(数フレーム遅れて読み戻した値)
         int segmentIndex;
         bool hunt;
+        uint32_t mainThreadAllocs;  // operator new の回数(メインスレッド)
+        uint32_t totalAllocs;       // operator new の回数(全スレッド)
     };
 
     // 計測の結果(ウィンドウに出す)
@@ -114,6 +117,15 @@ private:
     bool m_hasSavedCamera = false;
 
     std::vector<FrameRecord> m_frames;
+    // 経路の真ん中の1フレームの、確保の呼び出し元(allocations.txt に出す)
+    enum class AllocationCapture
+    {
+        NotStarted,
+        Capturing,
+        Done,
+    };
+    AllocationCapture m_allocationCapture = AllocationCapture::NotStarted;
+    std::string m_allocationReport;
     std::vector<PassAccumulator> m_passes;
     Result m_lastResult;
 

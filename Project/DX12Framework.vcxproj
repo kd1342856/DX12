@@ -182,6 +182,7 @@
     <ClInclude Include="Source\Framework\DirectX\Utility\Input.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Logger.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Profiler.h" />
+    <ClInclude Include="Source\Framework\DirectX\Utility\AllocationCounter.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Random.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Thread.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Time.h" />
@@ -409,6 +410,7 @@
     <ClCompile Include="Source\Framework\DirectX\Utility\Input.cpp" />
     <ClCompile Include="Source\Framework\DirectX\Utility\Logger.cpp" />
     <ClCompile Include="Source\Framework\DirectX\Utility\Profiler.cpp" />
+    <ClCompile Include="Source\Framework\DirectX\Utility\AllocationCounter.cpp" />
     <ClCompile Include="Source\Framework\DirectX\Utility\Time.cpp" />
     <ClCompile Include="Source\Framework\DirectX\Utility\Utility.cpp" />
     <ClCompile Include="Source\Framework\ImGuiEditor\Editor\Editor.cpp" />

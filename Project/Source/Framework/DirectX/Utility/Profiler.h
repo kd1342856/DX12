@@ -11,6 +11,7 @@
 #include <chrono>
 #include <unordered_map>
 #include <wrl/client.h>
+#include "AllocationCounter.h"
 
 // TRACY_ENABLE をプロジェクトの定義から外すと、Tracyの呼び出しはすべて消える
 #ifdef TRACY_ENABLE
@@ -38,7 +39,6 @@ public:
         m_drawCallCount = 0;
         m_drawCallBreakdown.clear();
         m_instanceCount = 0;
-        m_instanceBreakdown.clear();
         m_dispatchCount = 0;
         FinishCPUTimings();
         m_entitiesVisible = 0;
@@ -47,13 +47,16 @@ public:
         m_meshesCulled = 0;
     }
 
-    void AddDrawCall(const std::string& name, uint32_t instanceCount = 1)
+    // 描画の内訳の1つ。名前は区間名と同じ登録表に1つずつ入れたもの
+    struct DrawCallBreakdownEntry
     {
-        m_drawCallCount++;
-        m_drawCallBreakdown[name]++;
-        m_instanceCount += instanceCount;
-        m_instanceBreakdown[name] += instanceCount;
-    }
+        const char* pName;
+        uint32_t drawCount;
+        uint32_t instanceCount;
+    };
+
+    // 名前は呼ぶたびに登録表で引く(新しい名前のときだけ写しを作るので、毎フレームの確保はない)
+    void AddDrawCall(std::string_view name, uint32_t instanceCount = 1);
 
     void AddDispatch()
     {
@@ -62,9 +65,9 @@ public:
 
     uint32_t GetDrawCallCount() const { return m_drawCallCount; }
     uint32_t GetInstanceCount() const { return m_instanceCount; }
-    const std::unordered_map<std::string, uint32_t>& GetInstanceBreakdown() const { return m_instanceBreakdown; }
     uint32_t GetDispatchCount() const { return m_dispatchCount; }
-    const std::unordered_map<std::string, uint32_t>& GetDrawCallBreakdown() const { return m_drawCallBreakdown; }
+    // 今のフレームのここまでの内訳。並びは、そのフレームで最初に出てきた順
+    const std::vector<DrawCallBreakdownEntry>& GetDrawCallBreakdown() const { return m_drawCallBreakdown; }
 
     // フラスタムカリング統計(RenderSystem::RenderScene)、毎フレームリセットされる。
     void AddEntityCullResult(bool culled) { if (culled) m_entitiesCulled++; else m_entitiesVisible++; }
@@ -93,6 +96,8 @@ public:
         uint32_t gpuTimingIndex = 0;  // そのフレームの m_gpuTimings の中での位置
         float cpuAvgMs = 0.0f;        // CPU時間の指数移動平均(出てきたフレームだけで更新)
         float gpuAvgMs = 0.0f;        // GPU時間の指数移動平均(出てきたフレームだけで更新)
+        uint32_t drawFrameStamp = 0;  // 最後に描画の内訳に足したフレーム(m_cpuFrameStamp)
+        uint32_t drawIndex = 0;       // そのフレームの m_drawCallBreakdown の中での位置
 #ifdef TRACY_ENABLE
         tracy::SourceLocationData srcloc = {};  // 実行時に決まる名前のとき、Tracyに渡す場所の情報
 #endif
@@ -157,13 +162,14 @@ public:
         float ms;               // そのフレームの値
         float avgMs;            // 指数移動平均(およそ直近50回ぶん)。表示のちらつきを抑える
         ScopeName* pScopeName;  // 平均の更新用
+        uint32_t allocCount = 0;  // CPUのみ。区間の中の operator new の回数(内側の区間の分も含む)
     };
 
     // ---------------------------------------------------------------
     // CPU区間計測（ResetPerFrameCountersで毎フレーム締める）
     // メインスレッドの区間だけを集計する。ほかのスレッドの区間はTracyにだけ送る。
     // ---------------------------------------------------------------
-    void AddCPUTiming(ScopeName& name, float ms);
+    void AddCPUTiming(ScopeName& name, float ms, uint32_t allocCount);
     // 最後に締めたフレーム(1つ前のフレーム)の結果。今のフレームの途中の値は出さない
     const std::vector<ScopeTiming>& GetCPUTimings() const { return m_lastCPUTimings; }
 
@@ -175,10 +181,11 @@ public:
         int parentIndex;  // -1 なら一番外側
         float ms;
         int callCount;
+        uint32_t allocCount = 0;  // CPUのみ。区間の中の operator new の回数(内側の区間の分も含む)
     };
     // 入れ子の区間を開く・閉じる(ScopedCPUTimer から呼ぶ)。メインスレッド以外では何もしない
     int BeginCPUNode(ScopeName& name);
-    void EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms);
+    void EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms, uint32_t allocCount);
     uint32_t GetCPUFrameStamp() const { return m_cpuFrameStamp; }
     // 1つ前のフレームのCPUの入れ子
     const std::vector<ScopeTreeNode>& GetCPUTree() const { return m_lastCPUTree; }
@@ -196,15 +203,17 @@ public:
             , m_treeNodeIndex(Profiler::Instance().BeginCPUNode(*scope.pName))
             , m_treeFrameStamp(Profiler::Instance().GetCPUFrameStamp())
             , m_start(std::chrono::high_resolution_clock::now())
+            , m_startAllocCount(AllocationCounter::GetThreadCount())
         {
         }
         ~ScopedCPUTimer()
         {
             auto end = std::chrono::high_resolution_clock::now();
             float ms = std::chrono::duration<float, std::milli>(end - m_start).count();
+            const uint32_t allocCount = static_cast<uint32_t>(AllocationCounter::GetThreadCount() - m_startAllocCount);
             Profiler& profiler = Profiler::Instance();
-            profiler.AddCPUTiming(*m_pName, ms);
-            profiler.EndCPUNode(m_treeNodeIndex, m_treeFrameStamp, ms);
+            profiler.AddCPUTiming(*m_pName, ms, allocCount);
+            profiler.EndCPUNode(m_treeNodeIndex, m_treeFrameStamp, ms, allocCount);
         }
         ScopedCPUTimer(const ScopedCPUTimer&) = delete;
         ScopedCPUTimer& operator=(const ScopedCPUTimer&) = delete;
@@ -216,6 +225,7 @@ public:
         int m_treeNodeIndex;
         uint32_t m_treeFrameStamp;  // 開いたときのフレーム。フレームをまたいだら入れ子には足さない
         std::chrono::high_resolution_clock::time_point m_start;
+        uint64_t m_startAllocCount;
     };
 
     // ---------------------------------------------------------------
@@ -282,6 +292,9 @@ public:
     int GetFrameTimeHistoryIndex() const { return m_frameTimeHistoryIdx; }
     // 直前の1フレーム全体の時間(BeginCPUFrameで測ったもの)
     float GetLastFrameMs() const { return m_lastFrameMs; }
+    // 直前の1フレームの operator new の回数(メインスレッドと、全スレッドの合計)
+    uint32_t GetLastFrameMainThreadAllocs() const { return m_lastFrameMainThreadAllocs; }
+    uint32_t GetLastFrameTotalAllocs() const { return m_lastFrameTotalAllocs; }
 
     // フレームの先頭で1回呼ぶ。前フレームの所要時間を記録し、平均より極端に遅かったら
     // そのフレームのCPU区間計測をログに出してから、毎フレームのカウンタをリセットする。
@@ -322,9 +335,8 @@ private:
     ScopeName& FindOrAddName(const ScopeSite& site, std::string_view name, bool copyName);
 
     uint32_t m_drawCallCount = 0;
-    std::unordered_map<std::string, uint32_t> m_drawCallBreakdown;
+    std::vector<DrawCallBreakdownEntry> m_drawCallBreakdown;  // clear で使い回す
     uint32_t m_instanceCount = 0;
-    std::unordered_map<std::string, uint32_t> m_instanceBreakdown;
     uint32_t m_dispatchCount = 0;
 
     // フラスタムカリング統計
@@ -374,6 +386,10 @@ private:
     std::array<float, kFrameHistorySize> m_frameTimeHistory = {};
     int m_frameTimeHistoryIdx = 0;
     float m_lastFrameMs = 0.0f;
+    uint32_t m_lastFrameMainThreadAllocs = 0;
+    uint32_t m_lastFrameTotalAllocs = 0;
+    uint64_t m_frameStartMainThreadAllocs = 0;  // フレームの先頭での AllocationCounter の値
+    uint64_t m_frameStartTotalAllocs = 0;
 
     // スパイク検出用の平均フレーム時間(ms)と、平均が安定するまでの待ちフレーム数
     float m_avgFrameMs = 0.0f;

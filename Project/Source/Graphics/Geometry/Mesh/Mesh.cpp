@@ -71,7 +71,8 @@ void Mesh::DrawInstanced(UINT vertexCount) const
     // 確認する想定だが、確認漏れがあってもクラッシュしないようにここでも弾く。
     if (!m_pDevice || !IsReady()) return;
 
-    std::string name = m_material.Name.empty() ? "Unnamed Mesh" : m_material.Name;
+    // 名前は写さずに渡す(描画のたびに std::string を作らない)
+    const std::string_view name = m_material.Name.empty() ? std::string_view("Unnamed Mesh") : std::string_view(m_material.Name);
     Profiler::Instance().AddDrawCall(name, 1);
 
     D3D12_VERTEX_BUFFER_VIEW vbView = m_vertexBuffer.GetView();

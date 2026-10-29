@@ -435,6 +435,9 @@
     <ClCompile Include="Source\Framework\DirectX\Utility\Profiler.cpp">
       <Filter>Source\Framework\DirectX\Utility</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Framework\DirectX\Utility\AllocationCounter.cpp">
+      <Filter>Source\Framework\DirectX\Utility</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Framework\DirectX\Utility\Time.cpp">
       <Filter>Source\Framework\DirectX\Utility</Filter>
     </ClCompile>
@@ -939,6 +942,9 @@
       <Filter>Source\Framework\DirectX\Utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\DirectX\Utility\Profiler.h">
+      <Filter>Source\Framework\DirectX\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Framework\DirectX\Utility\AllocationCounter.h">
       <Filter>Source\Framework\DirectX\Utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\DirectX\Utility\Random.h">

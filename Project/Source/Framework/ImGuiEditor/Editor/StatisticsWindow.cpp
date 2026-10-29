@@ -51,6 +51,15 @@ static void DrawScopeTreeNode(const std::vector<Profiler::ScopeTreeNode>& nodes,
     ImGui::Text("%d", node.callCount);
     ImGui::TableNextColumn();
     ImGui::Text("%.3f", isGpu ? node.pScopeName->gpuAvgMs : node.pScopeName->cpuAvgMs);
+    ImGui::TableNextColumn();
+    if (isGpu)
+    {
+        ImGui::TextUnformatted("-");
+    }
+    else
+    {
+        ImGui::Text("%u", node.allocCount);
+    }
 
     if (isOpen && hasChildren)
     {
@@ -72,15 +81,17 @@ static void DrawScopeTree(const char* pTableId, const std::vector<Profiler::Scop
         ImGui::TextUnformatted("(no data)");
         return;
     }
-    // avg は区間名ごとの平均(同じ名前が別の場所にあれば合わせた値)
+    // avg は区間名ごとの平均(同じ名前が別の場所にあれば合わせた値)。
+    // allocs は区間の中の operator new の回数(内側の区間の分も含む)
     const ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable;
-    if (ImGui::BeginTable(pTableId, 5, flags))
+    if (ImGui::BeginTable(pTableId, 6, flags))
     {
         ImGui::TableSetupColumn("Scope", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("ms", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableSetupColumn("% parent", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableSetupColumn("calls", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableSetupColumn("avg", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("allocs", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableHeadersRow();
         for (int nodeIndex = 0; nodeIndex < static_cast<int>(nodes.size()); ++nodeIndex)
         {
@@ -145,6 +156,12 @@ void Editor::DrawStatistics()
             }
             const Profiler::ScopeTiming& gpuFrame = Profiler::Instance().GetGPUFrameTiming();
             ImGui::Text("GPU Frame: %.2f ms (avg %.2f ms)", gpuFrame.ms, gpuFrame.avgMs);
+            ImGui::Text("Allocs/frame: main %u, all threads %u", Profiler::Instance().GetLastFrameMainThreadAllocs(),
+                Profiler::Instance().GetLastFrameTotalAllocs());
+            if (ImGui::IsItemHovered())
+            {
+                ImGui::SetTooltip("operator new calls in the last frame (malloc and DLLs are not counted)");
+            }
         }
         ImGui::Separator();
 
@@ -295,9 +312,9 @@ void Editor::DrawStatistics()
         {
             ImGui::BeginTooltip();
             ImGui::Text("--- Draw Call Breakdown ---");
-            for (const auto& pair : Profiler::Instance().GetDrawCallBreakdown())
+            for (const Profiler::DrawCallBreakdownEntry& entry : Profiler::Instance().GetDrawCallBreakdown())
             {
-                ImGui::Text("%s : %u", pair.first.c_str(), pair.second);
+                ImGui::Text("%s : %u", entry.pName, entry.drawCount);
             }
             ImGui::EndTooltip();
         }
@@ -307,9 +324,9 @@ void Editor::DrawStatistics()
         {
             ImGui::BeginTooltip();
             ImGui::Text("--- Instance Breakdown ---");
-            for (const auto& pair : Profiler::Instance().GetInstanceBreakdown())
+            for (const Profiler::DrawCallBreakdownEntry& entry : Profiler::Instance().GetDrawCallBreakdown())
             {
-                ImGui::Text("%s : %u", pair.first.c_str(), pair.second);
+                ImGui::Text("%s : %u", entry.pName, entry.instanceCount);
             }
             ImGui::EndTooltip();
         }

@@ -196,6 +196,18 @@ void BenchmarkRunner::Update(float deltaTime, TransformData* pCamera)
         pose = m_path.Evaluate(m_phaseTime);
         SetHunt(m_path.GetPoints()[pose.segmentIndex].hunt);
         RecordFrame(pose.segmentIndex);
+        // 真ん中まで来たら、次の Update までの1フレームの確保の呼び出し元を記録する
+        if (m_allocationCapture == AllocationCapture::Capturing)
+        {
+            // シンボルを引くのは重いので、回り終わってから(WriteResults で)まとめる
+            AllocationCounter::StopCapture();
+            m_allocationCapture = AllocationCapture::Done;
+        }
+        else if (m_allocationCapture == AllocationCapture::NotStarted && m_phaseTime >= m_path.GetDuration() * 0.5f)
+        {
+            AllocationCounter::StartCapture();
+            m_allocationCapture = AllocationCapture::Capturing;
+        }
         if (m_phaseTime >= m_path.GetDuration())
         {
             FinishRun(pCamera);
@@ -219,6 +231,8 @@ void BenchmarkRunner::BeginRun()
     m_phaseTime = 0.0f;
     m_frames.clear();
     m_passes.clear();
+    m_allocationCapture = AllocationCapture::NotStarted;
+    m_allocationReport.clear();
     // 1周ぶんを先に確保しておき、計測中にフレームの記録で確保が起きないようにする(500fps想定)
     m_frames.reserve(static_cast<size_t>(m_path.GetDuration() * 500.0f) + 1024);
     m_passes.reserve(128);
@@ -233,6 +247,8 @@ void BenchmarkRunner::RecordFrame(int segmentIndex)
     record.gpuFrameMs = profiler.GetGPUFrameTiming().ms;
     record.segmentIndex = segmentIndex;
     record.hunt = m_isHuntActive;
+    record.mainThreadAllocs = profiler.GetLastFrameMainThreadAllocs();
+    record.totalAllocs = profiler.GetLastFrameTotalAllocs();
     m_frames.push_back(record);
 
     for (const Profiler::ScopeTiming& timing : profiler.GetGPUTimings())
@@ -248,6 +264,7 @@ void BenchmarkRunner::RecordFrame(int segmentIndex)
         pass.cpuSumMs += timing.ms;
         pass.cpuMaxMs = (std::max)(pass.cpuMaxMs, timing.ms);
         pass.cpuFrames++;
+        pass.cpuAllocSum += timing.allocCount;
     }
 }
 
@@ -295,6 +312,7 @@ void BenchmarkRunner::FinishRun(TransformData* pCamera)
 
 void BenchmarkRunner::RestoreSettings(TransformData* pCamera)
 {
+    AllocationCounter::StopCapture();
     SetHunt(false);
     QualitySettings::Request(m_savedQuality);
     QualitySettings::RequestRenderScaleOverride(m_savedRenderScaleOverride);
@@ -332,10 +350,16 @@ bool BenchmarkRunner::WriteResults(const std::string& outputDir)
     std::vector<float> frameMs(m_frames.size());
     std::vector<float> scratch(m_frames.size());
     double gpuFrameSumMs = 0.0;
+    uint64_t mainThreadAllocSum = 0;
+    uint64_t totalAllocSum = 0;
+    uint32_t mainThreadAllocMax = 0;
     for (size_t frameIndex = 0; frameIndex < m_frames.size(); ++frameIndex)
     {
         frameMs[frameIndex] = m_frames[frameIndex].frameMs;
         gpuFrameSumMs += m_frames[frameIndex].gpuFrameMs;
+        mainThreadAllocSum += m_frames[frameIndex].mainThreadAllocs;
+        totalAllocSum += m_frames[frameIndex].totalAllocs;
+        mainThreadAllocMax = (std::max)(mainThreadAllocMax, m_frames[frameIndex].mainThreadAllocs);
     }
     const Profiler::FrameStats stats = Profiler::ComputeFrameStats(frameMs.data(), static_cast<int>(frameMs.size()), scratch.data());
     const float gpuFrameAvgMs = static_cast<float>(gpuFrameSumMs / m_frames.size());
@@ -366,6 +390,9 @@ bool BenchmarkRunner::WriteResults(const std::string& outputDir)
         out << "max_ms," << stats.maxMs << "\n";
         out << "stddev_ms," << stats.stdDevMs << "\n";
         out << "gpu_frame_avg_ms," << gpuFrameAvgMs << "\n";
+        out << "main_thread_allocs_per_frame_avg," << static_cast<double>(mainThreadAllocSum) / m_frames.size() << "\n";
+        out << "main_thread_allocs_per_frame_max," << mainThreadAllocMax << "\n";
+        out << "all_threads_allocs_per_frame_avg," << static_cast<double>(totalAllocSum) / m_frames.size() << "\n";
         out << "target_avg_fps," << kTargetAvgFps << "\n";
         out << "target_one_percent_low_fps," << kTargetOnePercentLowFps << "\n";
         out << "result," << (isPassed ? "PASS" : "FAIL") << "\n";
@@ -415,7 +442,7 @@ bool BenchmarkRunner::WriteResults(const std::string& outputDir)
         std::ofstream out;
         if (OpenCsv(out, dirPath / "passes.csv"))
         {
-            out << "pass,gpu_avg_ms,gpu_max_ms,gpu_frames,cpu_avg_ms,cpu_max_ms,cpu_frames\n";
+            out << "pass,gpu_avg_ms,gpu_max_ms,gpu_frames,cpu_avg_ms,cpu_max_ms,cpu_frames,cpu_allocs_avg\n";
             for (const PassAccumulator& pass : sortedPasses)
             {
                 out << EscapeCsv(pass.pName) << ",";
@@ -429,11 +456,12 @@ bool BenchmarkRunner::WriteResults(const std::string& outputDir)
                 }
                 if (pass.cpuFrames > 0)
                 {
-                    out << pass.cpuSumMs / pass.cpuFrames << "," << pass.cpuMaxMs << "," << pass.cpuFrames << "\n";
+                    out << pass.cpuSumMs / pass.cpuFrames << "," << pass.cpuMaxMs << "," << pass.cpuFrames << ","
+                        << static_cast<double>(pass.cpuAllocSum) / pass.cpuFrames << "\n";
                 }
                 else
                 {
-                    out << ",,0\n";
+                    out << ",,0,\n";
                 }
             }
         }
@@ -444,14 +472,22 @@ bool BenchmarkRunner::WriteResults(const std::string& outputDir)
         std::ofstream out;
         if (OpenCsv(out, dirPath / "frames.csv"))
         {
-            out << "frame,time_s,frame_ms,gpu_frame_ms,segment,hunt\n";
+            out << "frame,time_s,frame_ms,gpu_frame_ms,segment,hunt,main_thread_allocs,all_threads_allocs\n";
             for (size_t frameIndex = 0; frameIndex < m_frames.size(); ++frameIndex)
             {
                 const FrameRecord& record = m_frames[frameIndex];
                 out << frameIndex << "," << record.time << "," << record.frameMs << "," << record.gpuFrameMs << ","
-                    << record.segmentIndex << "," << (record.hunt ? 1 : 0) << "\n";
+                    << record.segmentIndex << "," << (record.hunt ? 1 : 0) << "," << record.mainThreadAllocs << "," << record.totalAllocs << "\n";
             }
         }
+    }
+
+    // allocations.txt: 真ん中の1フレームの確保を、呼び出し元ごとに数えたもの
+    if (m_allocationCapture == AllocationCapture::Done)
+    {
+        m_allocationReport = AllocationCounter::BuildCaptureReport(40);
+        std::ofstream out(dirPath / "allocations.txt", std::ios::binary);
+        out << m_allocationReport;
     }
 
     m_lastResult.isValid = true;
