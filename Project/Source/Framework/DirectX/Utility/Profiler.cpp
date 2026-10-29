@@ -109,7 +109,59 @@ void Profiler::FinishCPUTimings()
     // 入れ替えとclearは確保済みの領域を残すので、毎フレームのメモリ確保は起きない
     m_lastCPUTimings.swap(m_cpuTimings);
     m_cpuTimings.clear();
+    m_lastCPUTree.swap(m_cpuTree);
+    m_cpuTree.clear();
+    // フレームをまたいで開いたままの区間は、次のフレームの入れ子には入れない(EndCPUNodeがフレームで見分ける)
+    m_cpuOpenNodes.clear();
     m_cpuFrameStamp++;
+}
+
+int Profiler::BeginCPUNode(ScopeName& name)
+{
+    if (!Thread::IsMainThread())
+    {
+        return -1;
+    }
+
+    // 同じ親の中に同じ名前の区間があれば、それにまとめる。子は必ず親より後ろにある
+    const int parentIndex = m_cpuOpenNodes.empty() ? -1 : m_cpuOpenNodes.back();
+    int nodeIndex = -1;
+    for (int candidateIndex = parentIndex + 1; candidateIndex < static_cast<int>(m_cpuTree.size()); ++candidateIndex)
+    {
+        const ScopeTreeNode& candidate = m_cpuTree[candidateIndex];
+        if (candidate.parentIndex == parentIndex && candidate.pScopeName == &name)
+        {
+            nodeIndex = candidateIndex;
+            break;
+        }
+    }
+    if (nodeIndex < 0)
+    {
+        nodeIndex = static_cast<int>(m_cpuTree.size());
+        m_cpuTree.push_back({ &name, parentIndex, 0.0f, 0 });
+    }
+    m_cpuTree[nodeIndex].callCount++;
+    m_cpuOpenNodes.push_back(nodeIndex);
+    return nodeIndex;
+}
+
+void Profiler::EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms)
+{
+    if (nodeIndex < 0 || frameStamp != m_cpuFrameStamp || nodeIndex >= static_cast<int>(m_cpuTree.size()))
+    {
+        return;
+    }
+    m_cpuTree[nodeIndex].ms += ms;
+    // 閉じ忘れがあっても崩れないよう、この区間まで閉じる
+    while (!m_cpuOpenNodes.empty())
+    {
+        const int openIndex = m_cpuOpenNodes.back();
+        m_cpuOpenNodes.pop_back();
+        if (openIndex == nodeIndex)
+        {
+            break;
+        }
+    }
 }
 
 // ---------------------------------------------------------------
@@ -154,9 +206,15 @@ void Profiler::InitGPU(ID3D12Device* pDevice, ID3D12CommandQueue* pQueue, uint32
 
     m_gpuReadbackBuffers.resize(frameCount);
     m_gpuScopeNamesPerSlot.assign(frameCount, std::vector<ScopeName*>(kMaxGPUScopesPerFrame, nullptr));
+    m_gpuScopeParentsPerSlot.assign(frameCount, std::vector<uint32_t>(kMaxGPUScopesPerFrame, UINT32_MAX));
+    m_gpuOpenScopes.reserve(64);
     m_gpuTimings.reserve(kMaxGPUScopesPerFrame);
+    m_gpuTree.reserve(kMaxGPUScopesPerFrame);
     m_cpuTimings.reserve(256);
     m_lastCPUTimings.reserve(256);
+    m_cpuTree.reserve(256);
+    m_lastCPUTree.reserve(256);
+    m_cpuOpenNodes.reserve(64);
 
     // フレーム全体のGPU時間は、ほかの区間と同じ仕組みで1つ目の区間として測る
     static ScopeSite s_gpuFrameSite{ __FILE__, __FUNCTION__, static_cast<uint32_t>(__LINE__) };
@@ -210,8 +268,11 @@ void Profiler::ShutdownGPU()
     m_spQueryHeap.Reset();
     m_gpuReadbackBuffers.clear();
     m_gpuScopeNamesPerSlot.clear();
+    m_gpuScopeParentsPerSlot.clear();
     m_gpuScopeCountPerSlot.clear();
+    m_gpuOpenScopes.clear();
     m_gpuTimings.clear();
+    m_gpuTree.clear();
     m_gpuFrequency = 0;
     m_gpuFrameCount = 0;
     m_gpuCurrentSlot = 0;
@@ -232,15 +293,41 @@ void Profiler::ReadGPUResultsForSlot(uint32_t slot)
     {
         // このスロットのフレームの結果で置き換える(そのフレームに無かったパスは表示から消える)
         m_gpuTimings.clear();
+        m_gpuTree.clear();
         m_gpuFrameStamp++;
+        // 各スコープが入った入れ子の位置。外側のスコープは必ず内側より先に開かれている(番号が小さい)
+        std::array<int, kMaxGPUScopesPerFrame> treeNodeOfScope;
         for (uint32_t scopeIndex = 0; scopeIndex < count; ++scopeIndex)
         {
+            treeNodeOfScope[scopeIndex] = -1;
             uint64_t begin = pData[scopeIndex * 2 + 0];
             uint64_t end = pData[scopeIndex * 2 + 1];
             ScopeName* pName = m_gpuScopeNamesPerSlot[slot][scopeIndex];
             if (pName && end >= begin && m_gpuFrequency != 0)
             {
                 float ms = static_cast<float>(end - begin) / static_cast<float>(m_gpuFrequency) * 1000.0f;
+
+                // 入れ子に足す。同じ親の中の同じ名前は1つにまとめる
+                const uint32_t parentScope = m_gpuScopeParentsPerSlot[slot][scopeIndex];
+                const int parentNode = (parentScope < scopeIndex) ? treeNodeOfScope[parentScope] : -1;
+                int nodeIndex = -1;
+                for (int candidateIndex = parentNode + 1; candidateIndex < static_cast<int>(m_gpuTree.size()); ++candidateIndex)
+                {
+                    if (m_gpuTree[candidateIndex].parentIndex == parentNode && m_gpuTree[candidateIndex].pScopeName == pName)
+                    {
+                        nodeIndex = candidateIndex;
+                        break;
+                    }
+                }
+                if (nodeIndex < 0)
+                {
+                    nodeIndex = static_cast<int>(m_gpuTree.size());
+                    m_gpuTree.push_back({ pName, parentNode, 0.0f, 0 });
+                }
+                m_gpuTree[nodeIndex].ms += ms;
+                m_gpuTree[nodeIndex].callCount++;
+                treeNodeOfScope[scopeIndex] = nodeIndex;
+
                 if (pName == m_pGPUFrameScopeName)
                 {
                     m_gpuFrameTiming.ms = ms;
@@ -281,7 +368,8 @@ void Profiler::BeginGPUFrame(ID3D12GraphicsCommandList* pCmdList)
     ReadGPUResultsForSlot(m_gpuCurrentSlot);
 
     m_gpuScopeCounter = 0;
-    m_gpuFrameScopeHandle = m_pGPUFrameScopeName ? BeginGPUScope(pCmdList, *m_pGPUFrameScopeName) : UINT32_MAX;
+    m_gpuOpenScopes.clear();
+    m_gpuFrameScopeHandle =m_pGPUFrameScopeName ? BeginGPUScope(pCmdList, *m_pGPUFrameScopeName) : UINT32_MAX;
 
 #ifdef TRACY_ENABLE
     // 終わったクエリの結果をTracyに送る(待たない。接続していないときは何もしない)
@@ -330,6 +418,8 @@ uint32_t Profiler::BeginGPUScope(ID3D12GraphicsCommandList* pCmdList, ScopeName&
     uint32_t heapIndex = m_gpuCurrentSlot * kMaxGPUScopesPerFrame * 2 + index * 2;
     pCmdList->EndQuery(m_spQueryHeap.Get(), D3D12_QUERY_TYPE_TIMESTAMP, heapIndex);
     m_gpuScopeNamesPerSlot[m_gpuCurrentSlot][index] = &name;
+    m_gpuScopeParentsPerSlot[m_gpuCurrentSlot][index] = m_gpuOpenScopes.empty() ? UINT32_MAX : m_gpuOpenScopes.back();
+    m_gpuOpenScopes.push_back(index);
     return index;
 }
 
@@ -339,6 +429,17 @@ void Profiler::EndGPUScope(ID3D12GraphicsCommandList* pCmdList, uint32_t scopeHa
 
     uint32_t heapIndex = m_gpuCurrentSlot * kMaxGPUScopesPerFrame * 2 + scopeHandle * 2 + 1;
     pCmdList->EndQuery(m_spQueryHeap.Get(), D3D12_QUERY_TYPE_TIMESTAMP, heapIndex);
+
+    // 閉じ忘れがあっても崩れないよう、このスコープまで閉じる
+    while (!m_gpuOpenScopes.empty())
+    {
+        const uint32_t openIndex = m_gpuOpenScopes.back();
+        m_gpuOpenScopes.pop_back();
+        if (openIndex == scopeHandle)
+        {
+            break;
+        }
+    }
 }
 
 // ---------------------------------------------------------------

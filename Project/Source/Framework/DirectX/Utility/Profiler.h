@@ -167,6 +167,24 @@ public:
     // 最後に締めたフレーム(1つ前のフレーム)の結果。今のフレームの途中の値は出さない
     const std::vector<ScopeTiming>& GetCPUTimings() const { return m_lastCPUTimings; }
 
+    // 区間の入れ子の1つ。同じ親の中で同じ名前の区間は1つにまとめる(時間と回数を足す)。
+    // 親は必ず子より前に並ぶ。兄弟は、そのフレームで最初に出てきた順
+    struct ScopeTreeNode
+    {
+        ScopeName* pScopeName;
+        int parentIndex;  // -1 なら一番外側
+        float ms;
+        int callCount;
+    };
+    // 入れ子の区間を開く・閉じる(ScopedCPUTimer から呼ぶ)。メインスレッド以外では何もしない
+    int BeginCPUNode(ScopeName& name);
+    void EndCPUNode(int nodeIndex, uint32_t frameStamp, float ms);
+    uint32_t GetCPUFrameStamp() const { return m_cpuFrameStamp; }
+    // 1つ前のフレームのCPUの入れ子
+    const std::vector<ScopeTreeNode>& GetCPUTree() const { return m_lastCPUTree; }
+    // 最後に読み戻せたフレームのGPUの入れ子(一番外側は GPU Frame)
+    const std::vector<ScopeTreeNode>& GetGPUTree() const { return m_gpuTree; }
+
     class ScopedCPUTimer
     {
     public:
@@ -175,6 +193,8 @@ public:
 #ifdef TRACY_ENABLE
             , m_tracyZone(scope.pSrcloc)
 #endif
+            , m_treeNodeIndex(Profiler::Instance().BeginCPUNode(*scope.pName))
+            , m_treeFrameStamp(Profiler::Instance().GetCPUFrameStamp())
             , m_start(std::chrono::high_resolution_clock::now())
         {
         }
@@ -182,7 +202,9 @@ public:
         {
             auto end = std::chrono::high_resolution_clock::now();
             float ms = std::chrono::duration<float, std::milli>(end - m_start).count();
-            Profiler::Instance().AddCPUTiming(*m_pName, ms);
+            Profiler& profiler = Profiler::Instance();
+            profiler.AddCPUTiming(*m_pName, ms);
+            profiler.EndCPUNode(m_treeNodeIndex, m_treeFrameStamp, ms);
         }
         ScopedCPUTimer(const ScopedCPUTimer&) = delete;
         ScopedCPUTimer& operator=(const ScopedCPUTimer&) = delete;
@@ -191,6 +213,8 @@ public:
 #ifdef TRACY_ENABLE
         tracy::ScopedZone m_tracyZone;
 #endif
+        int m_treeNodeIndex;
+        uint32_t m_treeFrameStamp;  // 開いたときのフレーム。フレームをまたいだら入れ子には足さない
         std::chrono::high_resolution_clock::time_point m_start;
     };
 
@@ -201,7 +225,8 @@ public:
     // 再利用しても安全だと分かった時点で結果を読み戻す
     // (フレームリソース管理の他の部分と同じルール)。
     // ---------------------------------------------------------------
-    static constexpr uint32_t kMaxGPUScopesPerFrame = 32;
+    // 1フレームに測れるGPU区間の数。クエリヒープと読み戻しのバッファは、これ×2×フレーム数ぶん(数十KB)
+    static constexpr uint32_t kMaxGPUScopesPerFrame = 256;
 
     void InitGPU(ID3D12Device* pDevice, ID3D12CommandQueue* pQueue, uint32_t frameCount);
     void ShutdownGPU();
@@ -316,6 +341,9 @@ private:
     // CPU計測。今のフレームと、表示用の1つ前のフレーム(締めるときに入れ替える)
     std::vector<ScopeTiming> m_cpuTimings;
     std::vector<ScopeTiming> m_lastCPUTimings;
+    std::vector<ScopeTreeNode> m_cpuTree;
+    std::vector<ScopeTreeNode> m_lastCPUTree;
+    std::vector<int> m_cpuOpenNodes;  // 今開いている区間の、m_cpuTree の中での位置
     uint32_t m_cpuFrameStamp = 1;
 
     // GPU計測
@@ -326,7 +354,10 @@ private:
     Microsoft::WRL::ComPtr<ID3D12QueryHeap> m_spQueryHeap;
     std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> m_gpuReadbackBuffers; // フレームインフライトのスロットごとに1つ
     std::vector<std::vector<ScopeName*>> m_gpuScopeNamesPerSlot;            // 各スロットに記録されたスコープ名
+    std::vector<std::vector<uint32_t>> m_gpuScopeParentsPerSlot;           // 各スコープを開いたときに開いていた外側のスコープ(無ければUINT32_MAX)
     std::vector<uint32_t> m_gpuScopeCountPerSlot;                            // 各スロットに記録されたスコープ数
+    std::vector<uint32_t> m_gpuOpenScopes;                                   // 今のフレームで開いているスコープ(入れ子の記録用)
+    std::vector<ScopeTreeNode> m_gpuTree;                                    // 最後に読み戻せたフレームの入れ子
     std::vector<ScopeTiming> m_gpuTimings;
     uint32_t m_gpuFrameStamp = 1;
     ScopeName* m_pGPUFrameScopeName = nullptr;  // フレーム全体のGPU時間に使う区間名

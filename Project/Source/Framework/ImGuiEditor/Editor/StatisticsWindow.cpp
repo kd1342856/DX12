@@ -12,6 +12,87 @@ static std::shared_ptr<Scene> GetCurrentScenePtr() {
     return Editor::GetScene();
 }
 
+// 入れ子の1つを表の1行として描き、開いていれば子を描く。子は必ず親より後ろに並んでいる
+static void DrawScopeTreeNode(const std::vector<Profiler::ScopeTreeNode>& nodes, int nodeIndex, bool isGpu)
+{
+    const Profiler::ScopeTreeNode& node = nodes[nodeIndex];
+    bool hasChildren = false;
+    for (int childIndex = nodeIndex + 1; childIndex < static_cast<int>(nodes.size()); ++childIndex)
+    {
+        if (nodes[childIndex].parentIndex == nodeIndex)
+        {
+            hasChildren = true;
+            break;
+        }
+    }
+
+    ImGui::TableNextRow();
+    ImGui::TableNextColumn();
+    ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAllColumns | ImGuiTreeNodeFlags_DefaultOpen;
+    if (!hasChildren)
+    {
+        flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+    }
+    // 開閉の状態がフレームをまたいで残るよう、IDは区間名(登録済みで変わらない)にする
+    const bool isOpen = ImGui::TreeNodeEx(node.pScopeName, flags, "%s", node.pScopeName->pName);
+
+    ImGui::TableNextColumn();
+    ImGui::Text("%.3f", node.ms);
+    ImGui::TableNextColumn();
+    if (node.parentIndex >= 0 && nodes[node.parentIndex].ms > 0.0f)
+    {
+        ImGui::Text("%.1f%%", node.ms / nodes[node.parentIndex].ms * 100.0f);
+    }
+    else
+    {
+        ImGui::TextUnformatted("-");
+    }
+    ImGui::TableNextColumn();
+    ImGui::Text("%d", node.callCount);
+    ImGui::TableNextColumn();
+    ImGui::Text("%.3f", isGpu ? node.pScopeName->gpuAvgMs : node.pScopeName->cpuAvgMs);
+
+    if (isOpen && hasChildren)
+    {
+        for (int childIndex = nodeIndex + 1; childIndex < static_cast<int>(nodes.size()); ++childIndex)
+        {
+            if (nodes[childIndex].parentIndex == nodeIndex)
+            {
+                DrawScopeTreeNode(nodes, childIndex, isGpu);
+            }
+        }
+        ImGui::TreePop();
+    }
+}
+
+static void DrawScopeTree(const char* pTableId, const std::vector<Profiler::ScopeTreeNode>& nodes, bool isGpu)
+{
+    if (nodes.empty())
+    {
+        ImGui::TextUnformatted("(no data)");
+        return;
+    }
+    // avg は区間名ごとの平均(同じ名前が別の場所にあれば合わせた値)
+    const ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable;
+    if (ImGui::BeginTable(pTableId, 5, flags))
+    {
+        ImGui::TableSetupColumn("Scope", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("ms", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("% parent", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("calls", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("avg", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableHeadersRow();
+        for (int nodeIndex = 0; nodeIndex < static_cast<int>(nodes.size()); ++nodeIndex)
+        {
+            if (nodes[nodeIndex].parentIndex < 0)
+            {
+                DrawScopeTreeNode(nodes, nodeIndex, isGpu);
+            }
+        }
+        ImGui::EndTable();
+    }
+}
+
 void Editor::DrawStatistics()
 {
     if (ImGui::Begin("Statistics"))
@@ -168,6 +249,25 @@ void Editor::DrawStatistics()
                 drawTiming(findTiming(gpuTimings, pName));
             }
             ImGui::EndTable();
+        }
+
+        // 区間の入れ子。CPUは1つ前のフレーム、GPUは最後に読み戻せたフレーム
+        if (ImGui::CollapsingHeader("Scope Tree"))
+        {
+            if (ImGui::BeginTabBar("ScopeTreeTabs"))
+            {
+                if (ImGui::BeginTabItem("CPU"))
+                {
+                    DrawScopeTree("CPUScopeTree", Profiler::Instance().GetCPUTree(), false);
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("GPU"))
+                {
+                    DrawScopeTree("GPUScopeTree", Profiler::Instance().GetGPUTree(), true);
+                    ImGui::EndTabItem();
+                }
+                ImGui::EndTabBar();
+            }
         }
         ImGui::Separator();
 
