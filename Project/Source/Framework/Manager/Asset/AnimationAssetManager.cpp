@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "AnimationAssetManager.h"
 
 // Forward declaration of dummy AnimationClip for now.

@@ -1,8 +1,5 @@
 #include "FogPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
-#include "../../../Graphics/Shader/ShaderManager/ShaderManager.h"
 
 void FogPanel::Draw(EditorContext& ctx)
 {

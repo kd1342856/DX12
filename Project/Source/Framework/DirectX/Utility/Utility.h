@@ -1,7 +1,4 @@
 #pragma once
-#include <string>
-#include <wrl.h>
-#include <SimpleMath.h>
 using Microsoft::WRL::ComPtr;
 
 namespace Math = DirectX::SimpleMath;

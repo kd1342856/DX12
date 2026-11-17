@@ -1,8 +1,4 @@
 #pragma once
-#include <vector>
-#include <cstddef>
-#include <cstring>
-#include "ECSCoordinator.h"
 
 class ECSCoordinator;
 

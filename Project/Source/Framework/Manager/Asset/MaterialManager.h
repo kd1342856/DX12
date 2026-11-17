@@ -1,12 +1,4 @@
 #pragma once
-#include <mutex>
-#include "AssetHandle.h"
-#include "AssetData.h"
-#include <unordered_map>
-#include <vector>
-#include <string>
-#include <memory>
-#include "../../../Graphics/GPUResource/Material/Material.h"
 
 class MaterialManager
 {

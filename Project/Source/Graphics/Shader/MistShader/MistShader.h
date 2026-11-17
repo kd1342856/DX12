@@ -1,5 +1,4 @@
 #pragma once
-#include "../GraphicsShader/GraphicsShader.h"
 
 // Full-screen background for the clear result screen: a pale blue-white mist (the counterpart of
 // FogShader, the game-over screen's red fog).

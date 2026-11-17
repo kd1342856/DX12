@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "../GraphicsShader/GraphicsShader.h"
 
 // 加算合成のビルボードパーティクル。ParticleManagerが毎フレーム集めた粒をまとめて描く。
 // シーンのHDRターゲット(R16G16B16A16_FLOAT)へ描くので、明るい色はそのままBloomに乗る。

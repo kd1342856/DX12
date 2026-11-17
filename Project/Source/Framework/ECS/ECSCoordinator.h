@@ -1,6 +1,4 @@
 #pragma once
-#include "ECSCommandBuffer.h"
-#include <vector>
 
 // =============================================
 // ECSCoordinator

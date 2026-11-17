@@ -1,4 +1,3 @@
-#include "../../Pch.h"
 #include "DescriptorAllocator.h"
 
 bool DescriptorAllocator::Init(ID3D12Device* pDevice, D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool isShaderVisible)

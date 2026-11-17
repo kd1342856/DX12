@@ -1,7 +1,4 @@
-#include "../../../Pch.h"
 #include "VelocityShader.h"
-#include "../../GDF/GDF.h"
-#include "../../Renderer/MotionVectors.h"
 #include "../../../Framework/Manager/Asset/TextureManager.h"
 
 void VelocityShader::Create(GraphicsDevice* pGraphicsDevice)

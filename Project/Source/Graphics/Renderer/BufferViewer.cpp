@@ -1,10 +1,4 @@
-#include "../../Pch.h"
 #include "BufferViewer.h"
-#include "Renderer.h"
-#include "MotionVectors.h"
-#include "TemporalAA.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "IndexBuffer.h"
 
 void IndexBuffer::Create(GraphicsDevice* pDevice, UINT indexCount, const void* pData)

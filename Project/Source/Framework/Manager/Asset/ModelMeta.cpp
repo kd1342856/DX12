@@ -1,8 +1,5 @@
-#include "../../../Pch.h"
 #include "ModelMeta.h"
 #include "AssetMeta.h"
-#include <algorithm>
-#include <unordered_set>
 
 namespace
 {

@@ -1,9 +1,4 @@
 #pragma once
-#include <string>
-#include <unordered_map>
-#include <functional>
-#include "nlohmann/json.hpp"
-#include "ECS.h"
 
 class ComponentSerializerRegistry {
 public:

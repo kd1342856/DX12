@@ -1,8 +1,4 @@
-#include "../../../../Pch.h"
-#include <SpriteBatch.h>
 #include "SpriteRenderSystem.h"
-#include "../../../../Graphics/Renderer/Renderer.h"
-#include <SpriteBatch.h>
 
 void SpriteRenderSystem::Update(float deltaTime) {
 }

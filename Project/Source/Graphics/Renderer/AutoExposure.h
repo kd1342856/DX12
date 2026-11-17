@@ -1,5 +1,4 @@
 #pragma once
-#include "../Shader/ComputeShader/ComputeShader.h"
 
 class RenderTarget;
 struct PostProcessSettings;

@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "GraphicsCommandContext.h"
 #include <assert.h>
 

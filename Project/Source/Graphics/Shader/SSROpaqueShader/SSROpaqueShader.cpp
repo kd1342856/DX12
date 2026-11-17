@@ -1,9 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
-#include "SSROpaqueShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Renderer/Renderer.h"
-#include "../../GDF/GDF.h"
+﻿#include "SSROpaqueShader.h"
 
 void SSROpaqueShader::Create(GraphicsDevice* pGraphicsDevice)
 {

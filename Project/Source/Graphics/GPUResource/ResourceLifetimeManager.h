@@ -1,9 +1,4 @@
 #pragma once
-#include <d3d12.h>
-#include <wrl.h>
-#include <vector>
-#include <mutex>
-#include <cstdint>
 
 // Manages safe deferred deletion of GPU resources.
 // GPU resources cannot be freed immediately if the GPU is still referencing them.

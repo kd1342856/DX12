@@ -1,7 +1,4 @@
-#include "../../../Pch.h"
 #include "ShadowShader.h"
-
-#include "../../GDF/GDF.h"
 
 void ShadowShader::Create(GraphicsDevice* pGraphicsDevice)
 {

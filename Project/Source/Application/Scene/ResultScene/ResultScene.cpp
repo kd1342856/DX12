@@ -1,20 +1,10 @@
-﻿#include "../../../Pch.h"
-#include "ResultScene.h"
+﻿#include "ResultScene.h"
 #include "../TitleScene/TitleScene.h"
-#include "../../../Graphics/Shader/ShaderLibrary.h"
-#include "../../../Graphics/Renderer/Renderer.h"
 #include "../../../Graphics/Shader/FogShader/FogShader.h"
 #include "../../../Graphics/Shader/MistShader/MistShader.h"
 #include "../../../Framework/Manager/Scene/SceneManager.h"
-#include "../../../Framework/Manager/GameManager.h"
-#include "../../../Framework/ECS/Components/Data/SpriteData.h"
-#include "../../../Framework/ECS/Components/Data/TransformData.h"
 #include "../../../Framework/ECS/CompSystem/SpriteRenderSystem/SpriteRenderSystem.h"
-#include "../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../Graphics/Renderer/Renderer.h"
 #include "../../Object/Script/Ghost/GhostAI.h"
-#include <imgui.h>
-#include <algorithm>
 
 ResultScene::ResultScene(bool isClear, float timeTaken, int ghostType, int huntsSurvived)
     : m_isClear(isClear), m_timeTaken(timeTaken), m_ghostType(ghostType), m_huntsSurvived(huntsSurvived)

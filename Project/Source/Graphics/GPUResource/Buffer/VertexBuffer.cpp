@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "VertexBuffer.h"
 
 void VertexBuffer::Create(GraphicsDevice* pDevice, UINT vertexSize, UINT vertexCount, const void* pData)

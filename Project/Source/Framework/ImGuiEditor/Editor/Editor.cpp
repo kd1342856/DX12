@@ -1,19 +1,11 @@
-﻿#include "../../../Pch.h"
-#include "../../Manager/Scene/Scene.h"
+﻿#include "../../Manager/Scene/Scene.h"
 #include "../../Manager/Scene/SceneManager.h"
-#include "../../Manager/Collision/CollisionManager.h"
-#include "../../DirectX/Utility/Profiler.h"
-#include "../../System/JobSystem/JobSystem.h"
-#include "../../../Graphics/GPUResource/RenderTarget/RenderTarget.h"
-#include "../../DirectX/Utility/Input.h"
 #include "Editor.h"
 #include "../GameEditor/GameEditor.h"
 #include "../ShaderEditor/ShaderEditor.h"
 #include "../NavMeshEditor/NavMeshEditor.h"
-#include "../EditorContext.h"
 #include "../EditHistory.h"
 #include "../../../Graphics/Shader/ShaderSettingsIO/ShaderSettingsIO.h"
-#include "../../../Graphics/Shader/ShaderManager/ShaderManager.h"
 
 // Resolve the GetCurrentScene issue
 static std::shared_ptr<Scene> GetCurrentScenePtr() {

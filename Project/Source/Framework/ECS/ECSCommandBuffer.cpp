@@ -1,5 +1,4 @@
 #include "ECSCommandBuffer.h"
-#include "ECSCoordinator.h"
 
 void ECSCommandBuffer::Playback(ECSCoordinator* coordinator)
 {

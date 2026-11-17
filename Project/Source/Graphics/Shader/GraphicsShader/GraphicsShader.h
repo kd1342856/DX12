@@ -1,15 +1,4 @@
 #pragma once
-#include "../Pipeline/Pipeline.h"
-#include "../RootSignature/RootSignature.h"
-#include "../ShaderManager/ShaderManager.h"
-#include "../../Renderer/RenderContext.h"
-#include "../../Renderer/DrawContext.h"
-#include "../../../Graphics/Device/GraphicsDevice.h"
-#include "../../Renderer/EnvironmentBRDF.h"
-#include "../../Renderer/ReflectionProbes.h"
-#include "../../Renderer/DDGIVolume.h"
-#include "../../Renderer/Renderer.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
 
 class ModelData;
 struct Node;

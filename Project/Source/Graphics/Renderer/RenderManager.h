@@ -1,5 +1,4 @@
 #pragma once
-#include "RenderQueue.h"
 
 class GraphicsDevice;
 class RenderContext;

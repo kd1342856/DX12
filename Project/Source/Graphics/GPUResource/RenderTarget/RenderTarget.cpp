@@ -1,5 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "RenderTarget.h"
+﻿#include "RenderTarget.h"
 bool RenderTarget::Create(int width, int height, DXGI_FORMAT format, bool hasDepth)
 {
 	m_device = &GraphicsDevice::Instance();

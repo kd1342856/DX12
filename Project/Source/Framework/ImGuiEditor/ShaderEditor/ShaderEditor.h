@@ -1,9 +1,5 @@
 #pragma once
-#include <vector>
-#include <memory>
-#include <string>
 #include "../IEditorPanel.h"
-#include "../EditorContext.h"
 #include "../Panels/DebugPanel.h"
 #include "../Panels/LightingPanel.h"
 #include "../Panels/ShadowPanel.h"

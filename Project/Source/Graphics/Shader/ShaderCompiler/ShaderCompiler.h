@@ -1,9 +1,4 @@
 #pragma once
-#include <d3d12.h>
-#include <dxcapi.h>
-#include <wrl.h>
-#include <string>
-#include <vector>
 
 // DXCが出したエラー・警告の1件。ファイル名と行番号はDXCのメッセージ「ファイル:行:列: error: 本文」から取り出す
 struct ShaderDiagnostic

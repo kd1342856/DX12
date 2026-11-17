@@ -1,8 +1,4 @@
 #pragma once
-#include <DirectXCollision.h>
-#include <vector>
-#include <memory>
-#include "../../ECS/ECS.h"
 
 class CollisionShape;
 

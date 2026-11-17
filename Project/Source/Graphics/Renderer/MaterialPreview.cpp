@@ -1,8 +1,5 @@
-#include "../../Pch.h"
 #include "MaterialPreview.h"
 #include "../../Framework/Manager/Asset/TextureManager.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
-#include <cmath>
 
 namespace
 {

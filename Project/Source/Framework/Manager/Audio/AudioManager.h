@@ -1,7 +1,4 @@
 ﻿#pragma once
-#include <Audio.h>
-#include <codecvt>
-#include <locale>
 
 class AudioManager
 {

@@ -1,8 +1,5 @@
 #pragma once
-#include <vector>
-#include <memory>
 #include "../IEditorPanel.h"
-#include "../EditorContext.h"
 
 class GameEditor
 {

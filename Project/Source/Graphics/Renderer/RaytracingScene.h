@@ -1,9 +1,4 @@
 #pragma once
-#include <map>
-#include <unordered_map>
-#include <wrl.h>
-#include <d3d12.h>
-#include "../Shader/ComputeShader/ComputeShader.h"
 
 class Mesh;
 class Material;

@@ -1,18 +1,7 @@
-﻿#include "../../../Pch.h"
-#include "../../Manager/Scene/Scene.h"
+﻿#include "../../Manager/Scene/Scene.h"
 #include "../../Manager/Scene/SceneManager.h"
-#include "../../Manager/Collision/CollisionManager.h"
-#include "../../DirectX/Utility/Profiler.h"
-#include "../../System/JobSystem/JobSystem.h"
-#include <set>
-#include <unordered_set>
-#include <algorithm>
 #include <cctype>
-#include <unordered_map>
-#include <fstream>
 #include <iomanip>
-#include <filesystem>
-#include <functional>
 
 // Resolve the GetCurrentScene issue
 static std::shared_ptr<Scene> GetCurrentScenePtr()

@@ -1,10 +1,5 @@
-#include "../../../Pch.h"
 #include "SkinningShader.h"
 
-#include "../../Renderer/ModelRenderer.h"
-#include "../../GDF/GDF.h"
-#include "../ComputeShader/ComputeShader.h"
-#include "../../Renderer/RenderContext.h"
 #include "../../../Framework/Manager/Asset/TextureManager.h"
 
 void SkinningShader::Create(GraphicsDevice* pGraphicsDevice)

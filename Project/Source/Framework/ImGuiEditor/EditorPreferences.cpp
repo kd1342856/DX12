@@ -1,5 +1,4 @@
 #include "EditorPreferences.h"
-#include "../../Graphics/Shader/ShaderManager/ShaderManager.h"
 
 namespace
 {

@@ -1,8 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
-#include "GodRaysShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Renderer/Renderer.h"
+﻿#include "GodRaysShader.h"
 
 void GodRaysShader::Create(GraphicsDevice* pGraphicsDevice)
 {

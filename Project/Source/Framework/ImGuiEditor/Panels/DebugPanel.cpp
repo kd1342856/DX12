@@ -1,9 +1,6 @@
 ﻿#include "DebugPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../../../Graphics/Renderer/ProbeViewer.h"
-#include "../../../Graphics/Renderer/DDGIVolume.h"
 
 namespace
 {

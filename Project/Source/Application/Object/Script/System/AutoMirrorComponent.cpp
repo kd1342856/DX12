@@ -1,17 +1,5 @@
-#include "../../../../Pch.h"
 #include "AutoMirrorComponent.h"
-#include "ReflectionComponent.h"
-#include "../../../../Framework/Manager/GameManager.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
-#include "../../../../Framework/Object/GameObject.h"
-#include "../../../../Framework/ECS/Components/Data/ModelRenderData.h"
-#include "../../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../../Graphics/Geometry/Model/Model.h"
-#include "../../../../Graphics/Geometry/Mesh/Mesh.h"
-#include "../../../../Graphics/GPUResource/Material/Material.h"
-#include "../../../../Framework/Manager/Asset/MeshManager.h"
-#include <functional>
-#include <unordered_map>
 
 REGISTER_COMPONENT(AutoMirrorComponent);
 

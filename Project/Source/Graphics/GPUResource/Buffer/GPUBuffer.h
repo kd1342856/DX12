@@ -1,5 +1,4 @@
 #pragma once
-#include "../GPUResource.h"
 
 class GPUBuffer : public GPUResource
 {

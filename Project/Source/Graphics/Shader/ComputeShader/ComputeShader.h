@@ -1,8 +1,4 @@
 #pragma once
-#include <string>
-#include <vector>
-#include <wrl.h>
-#include <d3d12.h>
 
 //=============================
 //

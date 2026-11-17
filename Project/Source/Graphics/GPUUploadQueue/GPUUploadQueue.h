@@ -1,19 +1,9 @@
 #pragma once
-#include <mutex>
-#include <vector>
-#include <variant>
-#include <functional>
-#include <cstdint>
-#include <d3d12.h>
 
 // AssetHandle
-#include "../../Framework/Manager/Asset/AssetHandle.h"
 // AssetState
-#include "../../Framework/Manager/Asset/AssetState.h"
 // Material
-#include "../../Graphics/GPUResource/Material/Material.h"
 // MeshVertex / MeshFace
-#include "../../Graphics/Geometry/Mesh/MeshData/MeshData.h"
 
 class Texture;
 class Mesh;

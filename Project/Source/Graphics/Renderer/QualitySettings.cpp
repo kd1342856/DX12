@@ -1,9 +1,4 @@
-#include "../../Pch.h"
 #include "QualitySettings.h"
-#include "Renderer.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../Shader/ShaderManager/ShaderManager.h"
-#include "../Shadow/LocalShadowManager.h"
 
 const QualityPreset& QualitySettings::GetPreset(QualityLevel level)
 {

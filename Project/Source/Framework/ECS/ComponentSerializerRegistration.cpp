@@ -1,13 +1,7 @@
-﻿#include "../../Pch.h"
-#include "ComponentSerializerRegistration.h"
+﻿#include "ComponentSerializerRegistration.h"
 #include "ComponentSerializerRegistry.h"
-#include "ECS.h"
-#include "../Manager/GameManager.h"
 #include "../Manager/Scene/SceneManager.h"
 #include "../Manager/Scene/Scene.h"
-#include "../Manager/Collision/CollisionShape.h"
-#include "../Object/GameObject.h"
-#include "../Manager/Resource/ResourceManager.h"
 
 void RegisterComponentSerializers() {
     auto& reg = ComponentSerializerRegistry::Instance();

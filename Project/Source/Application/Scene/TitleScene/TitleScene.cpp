@@ -1,19 +1,11 @@
-﻿#include "../../../Pch.h"
-#include "TitleScene.h"
+﻿#include "TitleScene.h"
 #include "../GameScene/GameScene.h"
 #include "../ResultScene/ResultScene.h"
 #include "../../../Framework/Manager/Scene/SceneManager.h"
-#include "../../../Framework/Manager/GameManager.h"
-#include "../../../Framework/ECS/Components/Data/SpriteData.h"
-#include "../../../Framework/ECS/Components/Data/TransformData.h"
 #include "../../../Framework/ECS/CompSystem/SpriteRenderSystem/SpriteRenderSystem.h"
-#include "../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../Graphics/Renderer/Renderer.h"
 #include "../../../Framework/Manager/Scene/Scene.h"
-#include "../../../Framework/Object/GameObject.h"
 #include "../../../Framework/Manager/Audio/AudioManager.h"
 #include "../../UI/OptionMenu.h"
-#include <imgui.h>
 
 namespace
 {

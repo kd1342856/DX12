@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include <unordered_set>
 #include "../Item/ItemTypes.h"
 #include "../../../../Framework/Manager/Audio/AudioManager.h"
 #include "../System/RoomArea.h"

@@ -1,7 +1,5 @@
 #pragma once
 #include "./SceneBase.h"
-#include <memory>
-#include <DirectXMath.h>
 
 // フェード状態
 enum class FadeState

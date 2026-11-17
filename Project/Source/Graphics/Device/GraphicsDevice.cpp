@@ -1,16 +1,9 @@
-﻿#include "../../Pch.h"
-#include "../GPUResource/ResourceLifetimeManager.h"
+﻿#include "../GPUResource/ResourceLifetimeManager.h"
 #include "../GPUResource/Texture/TextureCache.h"
 #include "../Shader/HDRCompositeShader/HDRCompositeShader.h"
-#include "ResourceStateTracker.h"
 #include "ResourceUploader.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 #include "../../Framework/DirectX/Utility/EngineSettings.h"
 #include "GraphicsDevice.h"
-#include "../Shader/ShaderCompiler/ShaderCompiler.h"
-#include "../Shader/ShaderManager/ShaderManager.h"
-#include "../Shadow/LocalShadowManager.h"
 #include <ResourceUploadBatch.h>
 #include <RenderTargetState.h>
 #include <CommonStates.h>

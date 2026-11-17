@@ -1,8 +1,4 @@
-#include "../../../Pch.h"
 #include "CollisionManager.h"
-#include "../Asset/MeshManager.h"
-#include "../../../Graphics/Geometry/Mesh/Mesh.h"
-#include <DirectXCollision.h>
 #include "../Scene/Scene.h"
 
 

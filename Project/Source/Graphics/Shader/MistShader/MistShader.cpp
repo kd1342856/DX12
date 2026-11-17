@@ -1,5 +1,3 @@
-#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
 #include "MistShader.h"
 
 void MistShader::Create(GraphicsDevice* pGraphicsDevice)

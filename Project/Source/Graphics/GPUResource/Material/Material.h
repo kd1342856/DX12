@@ -1,11 +1,4 @@
 ﻿#pragma once
-#include <string>
-#include <memory>
-#include <unordered_map>
-#include <vector>
-
-#include "../../../Framework/Manager/Asset/AssetHandle.h"
-#include "../../../Framework/Manager/Asset/AssetData.h"
 
 struct ShaderProgram;
 class GraphicsDevice;

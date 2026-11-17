@@ -1,9 +1,4 @@
 #pragma once
-#include <functional>
-#include <initializer_list>
-#include <string>
-#include <vector>
-#include <d3d12.h>
 
 //=============================
 //

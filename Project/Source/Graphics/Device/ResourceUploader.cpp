@@ -1,10 +1,5 @@
-#include "../../Pch.h"
 #include "ResourceUploader.h"
-#include "GraphicsDevice.h"
-#include "../GPUResource/Buffer/VertexBuffer.h"
-#include "../GPUResource/Buffer/IndexBuffer.h"
 #include "../../Framework/DirectX/Utility/Thread.h"
-#include "../GPUResource/Texture/Texture.h"
 #include "../GPUUploadQueue/GPUUploadQueue.h"
 
 void ResourceUploader::Init(GraphicsDevice* pDevice)

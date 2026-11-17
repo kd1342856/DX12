@@ -1,6 +1,4 @@
 #include "PinnedPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../EditorPreferences.h"
 

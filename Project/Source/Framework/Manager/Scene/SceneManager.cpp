@@ -1,8 +1,5 @@
-﻿#include "../../../Pch.h"
-#include <SpriteBatch.h>
-#include "SceneManager.h"
+﻿#include "SceneManager.h"
 #include "../../../Application/Object/Script/System/GameSequence.h"
-#include "../../ImGuiEditor/Editor/Editor.h"
 
 void SceneManager::Init()
 {

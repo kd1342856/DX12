@@ -1,9 +1,6 @@
 #pragma once
-#include "nlohmann/json.hpp"
-#include "Object.h"
 
 class Scene;
-#include "../Manager/GameManager.h"
 
 // =============================================
 // GameObject

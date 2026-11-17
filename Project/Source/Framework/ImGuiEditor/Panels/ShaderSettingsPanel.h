@@ -1,5 +1,4 @@
 #pragma once
-#include <string>
 #include "../IEditorPanel.h"
 
 // シェーダーの設定の保存(シーンのJSON・プリセット)と、初期値からの変更の数、A/B比較

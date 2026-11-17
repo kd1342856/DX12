@@ -1,5 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "AppPaths.h"
+﻿#include "AppPaths.h"
 
 namespace
 {

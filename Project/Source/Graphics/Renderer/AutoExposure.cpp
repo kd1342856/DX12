@@ -1,8 +1,4 @@
-#include "../../Pch.h"
 #include "AutoExposure.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../Shader/ShaderSettings.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

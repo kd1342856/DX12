@@ -1,7 +1,4 @@
 #pragma once
-#include <vector>
-#include <unordered_map>
-#include "RenderItem.h"
 
 enum class RenderPassType
 {

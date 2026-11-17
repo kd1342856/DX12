@@ -1,8 +1,4 @@
-#include "../../Pch.h"
 #include "../GPUUploadQueue/GPUUploadQueue.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
-#include "../Renderer/Renderer.h"
-#include "../Renderer/QualitySettings.h"
 
 // デバイス初期化
 bool GDF::Init(HWND hwnd, int width, int height)

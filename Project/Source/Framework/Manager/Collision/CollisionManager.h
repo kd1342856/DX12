@@ -4,10 +4,6 @@ class GameObject;
 class Scene;
 class RenderTarget;
 
-#include "CollisionShape.h"
-#include "Octree.h"
-#include <map>
-
 struct RaycastHit {
     bool hit = false;
     float distance = 0.0f;

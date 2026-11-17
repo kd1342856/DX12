@@ -1,7 +1,4 @@
-#include "../../Pch.h"
 #include "ReflectionProbes.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "ConstantBuffer.h"
 
 void ConstantBuffer::Create(GraphicsDevice* pDevice, UINT size)

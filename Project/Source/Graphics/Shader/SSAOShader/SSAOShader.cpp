@@ -1,9 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
-#include "SSAOShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Renderer/Renderer.h"
-#include "../../GDF/GDF.h"
+﻿#include "SSAOShader.h"
 
 void SSAOShader::Create(GraphicsDevice* pGraphicsDevice)
 {

@@ -1,6 +1,4 @@
 #include "ShadowPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 
 void ShadowPanel::Draw(EditorContext& ctx)

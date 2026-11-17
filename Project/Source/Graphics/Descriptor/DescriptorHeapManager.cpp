@@ -1,4 +1,3 @@
-#include "../../Pch.h"
 #include "DescriptorHeapManager.h"
 
 bool DescriptorHeapManager::Init(ID3D12Device* pDevice, UINT numRTV, UINT numDSV, UINT numCBVSRVUAV, UINT numSampler)

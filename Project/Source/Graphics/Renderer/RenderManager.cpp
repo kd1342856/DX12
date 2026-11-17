@@ -1,9 +1,4 @@
-#include "../../Pch.h"
 #include "RenderManager.h"
-#include "RenderContext.h"
-#include "../Geometry/Mesh/Mesh.h"
-#include "../GPUResource/Material/Material.h"
-#include "../Shader/ShaderManager/ShaderManager.h"
 
 void RenderManager::Initialize(GraphicsDevice* pDevice)
 {

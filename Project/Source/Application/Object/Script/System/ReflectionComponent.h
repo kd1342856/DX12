@@ -1,7 +1,5 @@
 ﻿#pragma once
 
-#include "../../../../Framework/ECS/Components/Data/NativeScript.h"
-
 class ReflectionComponent : public NativeScript {
 public:
     void Serialize(nlohmann::json& out) const override;

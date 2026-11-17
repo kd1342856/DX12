@@ -1,8 +1,4 @@
 ﻿#pragma once
-#include <vector>
-#include <string>
-#include <fstream>
-#include "../../../../Framework/Manager/Asset/MeshManager.h"
 #include "../../../../Framework/Manager/Animation/AnimationManager.h"
 #include "../../../../Framework/Manager/Animation/OpenableAnim.h"
 #include "../../../../Framework/Manager/Audio/AudioManager.h"

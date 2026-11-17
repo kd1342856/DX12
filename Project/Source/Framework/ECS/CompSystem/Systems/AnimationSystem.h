@@ -1,5 +1,4 @@
 #pragma once
-#include <cmath>
 #include "../../../Manager/Animation/OpenableAnim.h"
 
 class AnimationSystem : public SystemBase

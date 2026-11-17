@@ -1,6 +1,4 @@
 #pragma once
-#include "../GraphicsShader/GraphicsShader.h"
-#include "../../Geometry/Mesh/Mesh.h"
 
 class SkyShader : public GraphicsShader
 {

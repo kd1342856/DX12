@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "RootSignature.h"
-#include "../ComputeShader/ComputeShader.h"
 
 void RootSignature::Create(GraphicsDevice* pGraphicsDevice, const std::vector<DescriptorRange>& inputRanges)
 {

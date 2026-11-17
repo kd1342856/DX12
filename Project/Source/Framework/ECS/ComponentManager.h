@@ -1,9 +1,4 @@
 #pragma once
-#include <typeindex>
-#include <unordered_map>
-#include <vector>
-#include <memory>
-#include <cassert>
 
 // =============================================
 // ComponentŠî”Õ

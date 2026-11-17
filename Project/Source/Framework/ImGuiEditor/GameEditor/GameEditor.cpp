@@ -1,5 +1,4 @@
 #include "GameEditor.h"
-#include "ImGui/imgui.h"
 
 void GameEditor::Initialize()
 {

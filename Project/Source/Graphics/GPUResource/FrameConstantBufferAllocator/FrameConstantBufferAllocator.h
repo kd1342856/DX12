@@ -1,7 +1,5 @@
 #pragma once
 
-#include "../Buffer/GPUBuffer.h"
-
 // 同じ中身の定数バッファを、そのフレームの中で使い回すための覚え書き(BindCachedDataに渡す)。
 // 前に作ったアロケーター・フレームと中身を覚えておき、同じならディスクリプタをそのまま束縛し直す
 struct ConstantBufferCache

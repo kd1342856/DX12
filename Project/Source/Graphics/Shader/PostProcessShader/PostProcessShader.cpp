@@ -1,7 +1,4 @@
-#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
 #include "PostProcessShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
 #include "../../Renderer/ReferenceCompare.h"
 
 

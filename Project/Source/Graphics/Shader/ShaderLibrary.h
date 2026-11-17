@@ -1,8 +1,4 @@
 #pragma once
-#include <unordered_map>
-#include <typeindex>
-#include <memory>
-#include "GraphicsShader/GraphicsShader.h"
 
 class ShaderLibrary {
 public:

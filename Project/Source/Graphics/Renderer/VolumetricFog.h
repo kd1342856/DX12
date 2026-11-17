@@ -1,7 +1,4 @@
 #pragma once
-#include "../GPUResource/GPUTexture/GPUTexture.h"
-#include "../GPUResource/CBufferData/CBufferData.h"
-#include "../Shader/ComputeShader/ComputeShader.h"
 
 class RenderTarget;
 struct FogSettings;

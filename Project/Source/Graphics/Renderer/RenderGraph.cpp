@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "RenderGraph.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 void RenderGraph::AddPass(const char* pName, std::function<void()> execute, std::initializer_list<ResourceUse> uses, Profiling profiling)
 {

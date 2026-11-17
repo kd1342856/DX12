@@ -1,8 +1,4 @@
 #pragma once
-#include "DrawContext.h"
-#include "../Geometry/Model/Model.h"
-
-#include "RenderQueue.h"
 
 class GraphicsShader;
 

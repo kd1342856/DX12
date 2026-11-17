@@ -1,8 +1,4 @@
 #pragma once
-#include <string>
-#include "../GPUResource/GPUTexture/GPUTexture.h"
-#include "../Shader/ComputeShader/ComputeShader.h"
-#include "../GPUResource/Material/Material.h"
 
 //=============================
 //

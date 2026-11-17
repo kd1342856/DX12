@@ -1,10 +1,5 @@
-﻿#include "../../../Pch.h"
-
-#include "../../../Framework/Manager/Asset/AssetManager.h"
+﻿#include "../../../Framework/Manager/Asset/AssetManager.h"
 #include "../../../Framework/Manager/Asset/LoadModelOption.h"
-#include "../../../Framework/Manager/Asset/MeshManager.h"
-#include "../../../Framework/DirectX/Utility/Logger.h"
-#include "../../Geometry/Mesh/Mesh.h"
 
 
 bool ModelData::Load(const std::string& filepath)

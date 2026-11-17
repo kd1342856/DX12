@@ -1,7 +1,4 @@
-﻿#include "../../../../Pch.h"
-#include "RoomArea.h"
-#include "../../../../Framework/Object/GameObject.h"
-#include "../../../../Framework/Manager/Collision/CollisionManager.h"
+﻿#include "RoomArea.h"
 #include "../Ghost/GhostAI.h"
 
 REGISTER_COMPONENT(RoomArea);

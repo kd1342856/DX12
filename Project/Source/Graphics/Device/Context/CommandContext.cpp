@@ -1,8 +1,4 @@
-#include "../../../Pch.h"
 #include "CommandContext.h"
-#include "../../GPUResource/GPUResource.h"
-#include "../GraphicsDevice.h"
-#include "../ResourceStateTracker.h"
 
 void CommandContext::TransitionResource(ID3D12Resource* pResource, D3D12_RESOURCE_STATES stateAfter)
 {

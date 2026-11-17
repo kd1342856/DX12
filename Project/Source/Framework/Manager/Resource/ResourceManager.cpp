@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "../Asset/AssetManager.h"
 #include "../../../Graphics/GPUUploadQueue/GPUUploadQueue.h"
 

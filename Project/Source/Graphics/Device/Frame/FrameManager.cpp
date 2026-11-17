@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "FrameManager.h"
-#include "../GraphicsDevice.h"
 
 GraphicsDevice* m_pDevice = nullptr;
 

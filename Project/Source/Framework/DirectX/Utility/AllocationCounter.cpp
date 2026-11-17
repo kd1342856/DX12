@@ -1,7 +1,4 @@
-#include "../../../Pch.h"
 #include "AllocationCounter.h"
-#include <new>
-#include <cstdlib>
 #include <malloc.h>
 #include <dbghelp.h>
 

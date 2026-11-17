@@ -1,7 +1,4 @@
-#include "../../Pch.h"
 #include "DDGIVolume.h"
-#include "RaytracingScene.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

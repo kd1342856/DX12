@@ -1,10 +1,5 @@
-﻿#include "../../../Pch.h"
-#include "../Asset/MeshManager.h"
-#include "../../../Graphics/Geometry/Mesh/Mesh.h"
-#include "CollisionShape.h"
-#include "../Collision/CollisionManager.h"
+﻿#include "CollisionShape.h"
 #include "../Scene/Scene.h"
-#include "../../Object/GameObject.h"
 
 
 void CollisionShape::Editor_ImGui() {

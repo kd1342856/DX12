@@ -1,7 +1,4 @@
 ﻿#pragma once
-#include "../../Components/Data/NativeScript.h"
-#include "../../../DirectX/Utility/Profiler.h"
-#include <typeinfo>
 #pragma once
 
 class ScriptSystem : public SystemBase

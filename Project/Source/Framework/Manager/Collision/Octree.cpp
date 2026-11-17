@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "Octree.h"
-#include "CollisionShape.h"
 
 using namespace DirectX;
 

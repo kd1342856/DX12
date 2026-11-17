@@ -1,9 +1,6 @@
-﻿#include "../../../Pch.h"
-#include "Scene.h"
-#include "../Collision/CollisionManager.h"
+﻿#include "Scene.h"
 #include "../Resource/PrefabManager.h"
 #include "../../ECS/ComponentSerializerRegistry.h"
-#include "../../../Graphics/Shader/ShaderManager/ShaderManager.h"
 #include "../../../Graphics/Shader/ShaderSettingsIO/ShaderSettingsIO.h"
 
 Scene::Scene() {}

@@ -1,5 +1,4 @@
 #include "EditHistory.h"
-#include "ImGui/imgui.h"
 #include "../../Graphics/Shader/ShaderSettingsIO/ShaderSettingsIO.h"
 
 namespace

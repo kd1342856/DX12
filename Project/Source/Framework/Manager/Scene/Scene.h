@@ -1,7 +1,4 @@
 #pragma once
-#include "nlohmann/json.hpp"
-#include "../../Object/Object.h"
-#include "../../Object/GameObject.h"
 #include "./SceneBase.h"
 
 // Scene ‚Í System ‚ğˆêØ’m‚ç‚È‚¢B

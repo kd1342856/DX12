@@ -1,17 +1,4 @@
 ﻿#pragma once
-#include <mutex>
-#include <string>
-#include <unordered_map>
-#include <vector>
-#include <memory>
-#include <dxcapi.h>
-#include <wrl.h>
-
-#include "../ShaderReflection/ShaderReflection.h"
-#include "../RootSignature/RootSignature.h"
-#include "../Pipeline/Pipeline.h"
-#include "../ShaderSettings.h"
-#include "../../GPUResource/CBufferData/CBufferData.h"
 
 class GraphicsDevice;
 

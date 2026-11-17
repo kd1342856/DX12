@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 
 Logger& Logger::Instance()
 {

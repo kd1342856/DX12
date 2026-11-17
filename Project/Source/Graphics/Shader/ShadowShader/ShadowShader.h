@@ -1,5 +1,4 @@
 #pragma once
-#include "../GraphicsShader/GraphicsShader.h"
 
 class ShadowShader : public GraphicsShader {
 public:

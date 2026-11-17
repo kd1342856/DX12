@@ -1,9 +1,5 @@
-#include "../../Pch.h"
 #include "BenchmarkRunner.h"
-#include "../../Framework/System/JobSystem/JobSystem.h"
 #include "../../Framework/Manager/NavMesh/NavMeshManager.h"
-#include "../../Graphics/Renderer/Renderer.h"
-#include "../../Graphics/Shader/ShaderManager/ShaderManager.h"
 #include "ImGui/imgui_stdlib.h"
 #include <shellapi.h>
 #include <ctime>

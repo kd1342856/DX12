@@ -1,12 +1,8 @@
 ﻿#include "PostProcessPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../EditorPreferences.h"
 #include "../EditHistory.h"
-#include "../../../Graphics/Shader/ShaderManager/ShaderManager.h"
 #include "../../../Graphics/Shader/PhotometricUnits.h"
-#include "../../../Graphics/Renderer/TemporalAA.h"
 #include "../../../Graphics/Renderer/AutoExposure.h"
 #include "../../../Graphics/Renderer/MotionBlur.h"
 

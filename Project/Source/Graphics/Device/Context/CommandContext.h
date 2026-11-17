@@ -1,10 +1,5 @@
 #pragma once
 
-#include <d3d12.h>
-#include <wrl.h>
-#include <unordered_map>
-#include <vector>
-
 class GPUResource;
 
 struct PendingTransition

@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "ShaderSettingsIO.h"
-#include "../ShaderManager/ShaderManager.h"
 
 namespace
 {

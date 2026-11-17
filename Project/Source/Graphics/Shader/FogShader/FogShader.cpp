@@ -1,5 +1,3 @@
-#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
 #include "FogShader.h"
 
 void FogShader::Create(GraphicsDevice* pGraphicsDevice)

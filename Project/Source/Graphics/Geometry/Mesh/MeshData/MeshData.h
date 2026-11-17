@@ -1,6 +1,4 @@
 #pragma once
-#include <cstdint>
-#include "../../../../Framework/DirectX/Utility/Utility.h"
 struct MeshVertex
 {
 	Math::Vector3 Position;

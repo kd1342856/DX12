@@ -1,9 +1,5 @@
-﻿#include "../../../../Pch.h"
-#include "PickupItem.h"
-#include "../../../../Framework/Object/GameObject.h"
-#include "../../../../Framework/DirectX/Utility/Logger.h"
+﻿#include "PickupItem.h"
 #include "../Player/Player.h"
-#include "../../../../Framework/Manager/Collision/CollisionManager.h"
 
 REGISTER_COMPONENT(PickupItem);
 

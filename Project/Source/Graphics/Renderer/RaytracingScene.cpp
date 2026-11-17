@@ -1,9 +1,5 @@
-#include "../../Pch.h"
 #include "RaytracingScene.h"
-#include "../Geometry/Mesh/Mesh.h"
 #include "../../Framework/Manager/Asset/TextureManager.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
-#include "../Shader/ComputeShader/ComputeShader.h"
 
 namespace
 {

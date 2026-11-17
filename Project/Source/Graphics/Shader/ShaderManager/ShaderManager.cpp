@@ -1,11 +1,8 @@
-#include "../../../Pch.h"
 #include "ShaderManager.h"
-#include "../ShaderCompiler/ShaderCompiler.h"
 #include "../ShaderHotReload/ShaderHotReload.h"
 #include "../PhotometricUnits.h"
 #include "../../Renderer/AutoExposure.h"
 #include "../../Renderer/VolumetricFog.h"
-#include <algorithm>
 
 namespace
 {

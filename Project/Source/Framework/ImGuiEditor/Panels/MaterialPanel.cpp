@@ -1,22 +1,10 @@
 #include "MaterialPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../Widgets/FieldWidgets.h"
 #include "../EditHistory.h"
-#include "../../../Framework/ECS/Components/Data/ModelRenderData.h"
-#include "../../../Graphics/Geometry/Model/Model.h"
-#include "../../../Graphics/Geometry/Mesh/Mesh.h"
 #include "../../../Graphics/GPUResource/Material/MaterialOverride.h"
 #include "../../../Graphics/Renderer/MaterialPreview.h"
-#include "../../../Framework/Manager/Asset/MeshManager.h"
 #include "../../../Framework/Manager/Asset/ModelMeta.h"
-#include "../../../Framework/Manager/Resource/ResourceManager.h"
-#include "../../../Framework/Manager/GameManager.h"
-#include "../../../Framework/ECS/ECS.h"
-#include "../../Object/GameObject.h"
-#include <map>
-#include <unordered_set>
 
 namespace
 {

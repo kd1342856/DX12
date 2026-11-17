@@ -1,7 +1,4 @@
 #pragma once
-#include <mutex>
-#include <unordered_map>
-#include <d3d12.h>
 
 struct ResourceState
 {

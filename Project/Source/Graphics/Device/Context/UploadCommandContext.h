@@ -1,8 +1,4 @@
 #pragma once
-#include "CommandContext.h"
-#include "../Queue/QueueManager.h"
-#include <vector>
-#include <d3d12.h>
 
 // Upload context that uses D3D12_COMMAND_LIST_TYPE_COPY (Copy Queue)
 // Note: ResourceBarrier(TRANSITION) is NOT allowed on Copy Queue.

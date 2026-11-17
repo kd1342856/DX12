@@ -1,8 +1,5 @@
 #include "ShaderSettingsPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/FieldWidgets.h"
-#include "../Editor/Editor.h"
 #include "../EditHistory.h"
 #include "../EditorTools.h"
 #include "../Widgets/SettingsFieldUI.h"

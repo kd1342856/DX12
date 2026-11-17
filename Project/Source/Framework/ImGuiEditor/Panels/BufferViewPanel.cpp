@@ -1,10 +1,7 @@
 #include "BufferViewPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../Widgets/FieldWidgets.h"
 #include "../../../Graphics/Renderer/BufferViewer.h"
-#include "../../../Graphics/Renderer/Renderer.h"
 
 namespace
 {

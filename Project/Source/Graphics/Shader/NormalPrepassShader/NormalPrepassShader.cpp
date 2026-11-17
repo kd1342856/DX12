@@ -1,6 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "NormalPrepassShader.h"
-#include "../../GDF/GDF.h"
+﻿#include "NormalPrepassShader.h"
 #include "../../../Framework/Manager/Asset/TextureManager.h"
 
 void NormalPrepassShader::Create(GraphicsDevice* pGraphicsDevice)

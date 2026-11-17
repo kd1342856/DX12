@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "Pipeline.h"
 
 void Pipeline::Create(GraphicsDevice* pGraphicsDevice, const PipelineDesc& desc, ID3D12PipelineLibrary* pLibrary, const wchar_t* pName)

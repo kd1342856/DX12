@@ -1,9 +1,4 @@
 #pragma once
-#include <cstdint>
-#include <cstdlib>
-#include <new>
-#include <utility>
-#include <vector>
 template <typename T, size_t ChunkSize = 1024>
 class PoolAllocator {
     struct Node {

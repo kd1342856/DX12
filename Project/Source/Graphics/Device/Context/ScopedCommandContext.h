@@ -1,7 +1,5 @@
 #pragma once
 
-#include "ContextPool.h"
-
 template<class T>
 class ScopedCommandContext
 {

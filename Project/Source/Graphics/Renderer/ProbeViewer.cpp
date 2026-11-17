@@ -1,9 +1,4 @@
-#include "../../Pch.h"
 #include "ProbeViewer.h"
-#include "DDGIVolume.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../Shader/ShaderManager/ShaderManager.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

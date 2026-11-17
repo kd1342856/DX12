@@ -1,7 +1,4 @@
 #pragma once
-#include "CommandQueue.h"
-#include "../Context/CommandContext.h"
-#include <memory>
 
 class QueueManager
 {

@@ -1,7 +1,4 @@
-#include "../../Pch.h"
 #include "ShadowViewer.h"
-#include "../GPUResource/ShadowMap/ShadowMapArray.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

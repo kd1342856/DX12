@@ -1,9 +1,4 @@
 #pragma once
-#include <mutex>
-#include <string>
-#include <unordered_map>
-#include <vector>
-#include "nlohmann/json.hpp"
 #include "../../../Graphics/GPUResource/Material/MaterialOverride.h"
 
 //=============================

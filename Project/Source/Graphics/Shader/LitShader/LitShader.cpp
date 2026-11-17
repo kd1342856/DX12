@@ -1,10 +1,5 @@
-﻿#include "../../../Pch.h"
-#include "LitShader.h"
+﻿#include "LitShader.h"
 
-#include "../../GDF/GDF.h"
-#include "../ComputeShader/ComputeShader.h"
-#include "../../Renderer/RenderContext.h"
-#include "../../Renderer/Renderer.h"
 #include "../../../Framework/Manager/Asset/TextureManager.h"
 
 void LitShader::Create(GraphicsDevice* pGraphicsDevice)

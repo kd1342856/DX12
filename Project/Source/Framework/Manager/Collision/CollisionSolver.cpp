@@ -1,7 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "CollisionSolver.h"
-#include "../Asset/MeshManager.h"
-#include <iostream>
+﻿#include "CollisionSolver.h"
 #include <float.h>
 
 namespace CollisionSolver {

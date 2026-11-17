@@ -1,6 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "ParticleManager.h"
-#include "../../../Graphics/Shader/ShaderLibrary.h"
+﻿#include "ParticleManager.h"
 
 void ParticleManager::Emit(const Particle& particle)
 {

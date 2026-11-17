@@ -1,4 +1,3 @@
-#include "../../Pch.h"
 #include "GameObject.h"
 #include "../Manager/Scene/Scene.h"
 

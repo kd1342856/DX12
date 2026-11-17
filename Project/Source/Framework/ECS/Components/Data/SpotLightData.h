@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "../../../../Graphics/Shader/SettingsField.h"
 
 // =============================================
 // SpotLightData

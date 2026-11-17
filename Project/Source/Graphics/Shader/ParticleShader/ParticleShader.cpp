@@ -1,7 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
-#include "../../GDF/GDF.h"
-#include "ParticleShader.h"
+﻿#include "ParticleShader.h"
 
 void ParticleShader::Create(GraphicsDevice* pGraphicsDevice)
 {

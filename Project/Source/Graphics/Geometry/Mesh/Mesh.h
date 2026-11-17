@@ -1,9 +1,5 @@
 ﻿#pragma once
-#include "MeshData/MeshData.h"
-#include "../../GPUResource/Buffer/VertexBuffer.h"
-#include "../../GPUResource/Buffer/IndexBuffer.h"
 // AssetState のみ必要（GPUUploadQueue.hを直接インクルードすると循環参照になる）
-#include "../../../Framework/Manager/Asset/AssetState.h"
 
 class Texture;
 
@@ -11,7 +7,6 @@ struct MeshFace
 {
 	UINT Idx[3];
 };
-#include "../../GPUResource/Material/Material.h"
 
 // ============================================================
 // Mesh

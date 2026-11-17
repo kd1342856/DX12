@@ -1,13 +1,4 @@
 #pragma once
-#include <mutex>
-#include "AssetHandle.h"
-#include "AssetData.h"
-#include <unordered_map>
-#include <vector>
-#include <string>
-#include <memory>
-#include <functional>
-#include "../../../Graphics/GPUResource/Texture/Texture.h"
 
 class TextureManager
 {

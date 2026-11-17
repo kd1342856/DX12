@@ -1,5 +1,4 @@
 #pragma once
-#include <string>
 #include "LoadModelOption.h"
 
 // Forward declaration for transitional compatibility

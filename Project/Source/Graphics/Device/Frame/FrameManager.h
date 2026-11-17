@@ -1,6 +1,4 @@
 ﻿#pragma once
-#include "../FrameResource.h"
-#include <vector>
 
 class FrameManager
 {

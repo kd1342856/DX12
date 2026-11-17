@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "../GraphicsShader/GraphicsShader.h"
 
 // SSAO/SSR用のビュー空間法線プリパス。Opaque形状だけをもう一度描き直して
 // (ShadowShaderと同じ「もう1周ジオメトリを流す」パターン)、法線をRTに書き出す。

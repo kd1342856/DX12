@@ -1,6 +1,4 @@
 ﻿#pragma once
-#include <DirectXCollision.h>
-#include "nlohmann/json.hpp"
 
 class ModelData;
 

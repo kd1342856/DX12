@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "TextureCache.h"
-#include "../../Shader/ShaderCompiler/ShaderCompiler.h"
 
 namespace
 {

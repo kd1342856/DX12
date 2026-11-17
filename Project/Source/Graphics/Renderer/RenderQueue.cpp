@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "RenderQueue.h"
-#include <algorithm>
 
 void RenderQueue::Submit(RenderPassType pass, const RenderItem& item)
 {

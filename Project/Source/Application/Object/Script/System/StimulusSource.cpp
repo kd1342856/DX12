@@ -1,9 +1,6 @@
-﻿#include "../../../../Pch.h"
-#include "StimulusSource.h"
-#include "../../../../Framework/Object/GameObject.h"
+﻿#include "StimulusSource.h"
 #include "LightSwitch.h"
 #include "../../../../Framework/Manager/Audio/AudioManager.h"
-#include <functional>
 
 REGISTER_COMPONENT(StimulusSource);
 

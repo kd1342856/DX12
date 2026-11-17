@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "MaterialManager.h"
 #include "TextureManager.h"
 

@@ -1,7 +1,5 @@
 #pragma once
-#include "../../GPUResource/GPUResource.h"
 // AssetState のみ必要（GPUUploadQueue.hを直接インクルードすると循環参照になる）
-#include "../../../Framework/Manager/Asset/AssetState.h"
 
 // 前方宣言
 struct TextureUploadData;

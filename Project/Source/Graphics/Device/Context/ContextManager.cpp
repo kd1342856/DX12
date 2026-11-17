@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "ContextManager.h"
 
 bool ContextManager::Init(ID3D12Device* pDevice)

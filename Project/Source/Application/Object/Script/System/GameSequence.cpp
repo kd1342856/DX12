@@ -1,10 +1,6 @@
-﻿#include "../../../../Pch.h"
-#include "GameSequence.h"
-#include "../../../../Framework/Object/GameObject.h"
+﻿#include "GameSequence.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
 #include "../../../../Framework/Manager/Scene/SceneManager.h"
-#include "../../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../../Framework/DirectX/Utility/Logger.h"
 #include "../Ghost/GhostAI.h"
 #include "../../../Scene/ResultScene/ResultScene.h"
 

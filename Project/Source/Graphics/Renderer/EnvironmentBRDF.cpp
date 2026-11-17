@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "EnvironmentBRDF.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

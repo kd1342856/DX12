@@ -1,7 +1,4 @@
 #pragma once
-#include <memory>
-#include <string>
-#include "../../Framework/Manager/Asset/AssetHandle.h"
 
 class RenderTarget;
 class Texture;

@@ -1,9 +1,6 @@
 #include "ShadowViewPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../../../Graphics/Renderer/ShadowViewer.h"
-#include "../../../Graphics/Renderer/QualitySettings.h"
 
 namespace
 {

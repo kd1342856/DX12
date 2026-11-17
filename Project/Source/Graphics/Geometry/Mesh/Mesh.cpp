@@ -1,6 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
-#include "Mesh.h"
+﻿#include "Mesh.h"
 #include "../../Device/ResourceUploader.h"
 #include "../../../Framework/DirectX/Utility/Thread.h"
 

@@ -1,7 +1,4 @@
-#include "../../../Pch.h"
 #include "AssetMeta.h"
-#include <fstream>
-#include <sstream>
 
 std::filesystem::path AssetMeta::GetPath(const std::string& assetPath)
 {

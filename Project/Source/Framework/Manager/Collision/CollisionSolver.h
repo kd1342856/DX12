@@ -1,5 +1,4 @@
 #pragma once
-#include "CollisionShape.h"
 
 namespace CollisionSolver {
 

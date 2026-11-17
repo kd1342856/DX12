@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "UploadCommandContext.h"
 
 UploadCommandContext::~UploadCommandContext()

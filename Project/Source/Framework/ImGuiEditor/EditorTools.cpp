@@ -1,8 +1,5 @@
 #include "EditorTools.h"
-#include "ImGui/imgui.h"
-#include "Editor/Editor.h"
 #include "../Window/Window.h"
-#include "../../Graphics/Shader/ShaderManager/ShaderManager.h"
 #include "../../Graphics/Shader/ShaderSettingsIO/ShaderSettingsIO.h"
 #include "../Manager/Asset/ModelMeta.h"
 

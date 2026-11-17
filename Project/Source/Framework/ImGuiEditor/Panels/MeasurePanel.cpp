@@ -1,11 +1,8 @@
 #include "MeasurePanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../../../Graphics/Renderer/AutoExposure.h"
 #include "../../../Graphics/Renderer/PixelProbe.h"
 #include "../../../Graphics/Renderer/ReferenceCompare.h"
-#include <cmath>
 
 namespace
 {

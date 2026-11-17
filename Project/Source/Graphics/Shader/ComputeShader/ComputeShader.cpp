@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "ComputeShader.h"
-#include "../ShaderCompiler/ShaderCompiler.h"
 #include "../ShaderHotReload/ShaderHotReload.h"
 
 namespace

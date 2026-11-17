@@ -1,14 +1,6 @@
-﻿#include "../../../Pch.h"
-#include "RoomVisibilityManager.h"
+﻿#include "RoomVisibilityManager.h"
 #include "../../../Application/Object/Script/System/GameSequence.h"
 #include "../../../Application/Object/Script/System/RoomArea.h"
-#include "../../../Graphics/Geometry/Mesh/Mesh.h"
-#include "../../../Graphics/Geometry/Model/Model.h"
-#include "../../ECS/Entity/Entity.h"
-#include "../../ECS/Components/Data/AnimationData.h"
-#include "../../ECS/Components/Data/ModelRenderData.h"
-#include "../../ECS/Components/Data/TransformData.h"
-#include "../GameManager.h"
 #include "../Animation/OpenableAnim.h"
 
 RoomVisibilityManager& RoomVisibilityManager::Instance()

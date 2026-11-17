@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "GPUResource.h"
-#include "../Device/GraphicsDevice.h"
 
 GPUResource::~GPUResource()
 {

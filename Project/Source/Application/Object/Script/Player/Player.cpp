@@ -1,11 +1,6 @@
-﻿#include "../../../../Pch.h"
-#include "Player.h"
-#include "../../../../Framework/Object/GameObject.h"
-#include "../../../../Framework/Manager/Collision/CollisionManager.h"
+﻿#include "Player.h"
 #include "../../../../Framework/Manager/Animation/AnimationManager.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
-#include "../../../../Framework/DirectX/Utility/Logger.h"
-#include "../../../../Framework/ImGuiEditor/Editor/Editor.h"
 #include "../System/GameSequence.h"
 #include "../System/RoomArea.h"
 #include "../Ghost/GhostAI.h"
@@ -14,11 +9,8 @@
 #include "../System/LightSwitch.h"
 #include "../System/DoorLock.h"
 #include "../System/HidingSpot.h"
-#include "../../../../Framework/Manager/Asset/MeshManager.h"
 #include "../../../../Framework/Manager/Animation/OpenableAnim.h"
-#include "../../../../Framework/DirectX/Utility/Profiler.h"
 #include "../../../../Graphics/Shader/PhotometricUnits.h"
-#include <functional>
 
 REGISTER_COMPONENT(Player);
 

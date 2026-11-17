@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "../../../Graphics/Shader/ParticleShader/ParticleShader.h"
 
 // 光の粒などの簡易パーティクル。スクリプトからEmit()で粒を出すと、寿命が尽きるまで
 // CPU側で動かし(Update)、RenderSystem::RenderSceneの最後にまとめて描く(Render)。

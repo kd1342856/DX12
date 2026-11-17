@@ -1,9 +1,5 @@
 ﻿#include "RendererPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
-#include "../../../Graphics/Device/GraphicsDevice.h"
-#include "../../ECS/CompSystem/Systems/RenderSystem.h"
 #include "../../../Graphics/Renderer/PathTracer.h"
 
 #ifdef _DEBUG

@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "MaterialOverride.h"
 #include <charconv>
 

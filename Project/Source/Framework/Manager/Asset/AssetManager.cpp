@@ -1,8 +1,6 @@
-#include "../../../Pch.h"
 #include "AssetManager.h"
 #include "GltfImporter.h"
 #include "AssetImporter.h"
-#include "../../System/JobSystem/JobSystem.h" // For async execution
 #include "../../../Graphics/GPUUploadQueue/GPUUploadQueue.h"
 
 void AssetManager::Initialize(GraphicsDevice* pDevice)

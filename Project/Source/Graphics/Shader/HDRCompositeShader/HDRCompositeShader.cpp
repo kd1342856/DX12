@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "HDRCompositeShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
 
 namespace
 {

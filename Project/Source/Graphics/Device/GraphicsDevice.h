@@ -1,6 +1,4 @@
 ﻿#pragma once
-#include <mutex>
-#include <array>
 
 class DescriptorHeapManager;
 class FrameConstantBufferAllocator;
@@ -11,12 +9,6 @@ class ResourceUploader;
 class ResourceStateTracker;
 class RenderTarget;
 class ResourceLifetimeManager;
-
-#include <GraphicsMemory.h>
-#include <SpriteBatch.h>
-#include "Frame/FrameManager.h"
-#include "Queue/QueueManager.h"
-#include "Context/ContextManager.h"
 
 class GraphicsDevice {
 public:

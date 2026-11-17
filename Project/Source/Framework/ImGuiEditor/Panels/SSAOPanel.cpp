@@ -1,6 +1,4 @@
 #include "SSAOPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 
 void SSAOPanel::Draw(EditorContext& ctx)

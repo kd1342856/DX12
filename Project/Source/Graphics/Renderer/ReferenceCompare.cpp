@@ -1,7 +1,4 @@
-#include "../../Pch.h"
 #include "ReferenceCompare.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../GPUResource/CBufferData/CBufferData.h"
 #include "../../Framework/Manager/Asset/TextureManager.h"
 
 bool ReferenceCompare::LoadImageFile(const std::string& filePath)

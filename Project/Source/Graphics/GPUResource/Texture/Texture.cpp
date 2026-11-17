@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "Texture.h"
-#include "../../Device/GraphicsDevice.h"
 #include "../../Device/ResourceUploader.h"
 #include "../../GPUUploadQueue/GPUUploadQueue.h"
 #include "../../../Framework/DirectX/Utility/Thread.h"

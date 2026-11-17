@@ -1,7 +1,6 @@
 ﻿#pragma once
 
 #include "../SceneBase.h"
-#include "../../../Framework/ECS/Entity/Entity.h"
 
 class TitleScene : public SceneBase
 {

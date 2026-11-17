@@ -1,6 +1,4 @@
 #include "ShaderReloadPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../../../Graphics/Shader/ShaderHotReload/ShaderHotReload.h"
 
 namespace

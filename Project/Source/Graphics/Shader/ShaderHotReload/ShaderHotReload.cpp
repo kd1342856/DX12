@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "ShaderHotReload.h"
 
 namespace

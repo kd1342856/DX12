@@ -1,6 +1,4 @@
 #pragma once
-#include "CommandContext.h"
-#include "../FrameResource.h"
 
 class GraphicsDevice;
 

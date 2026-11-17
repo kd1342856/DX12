@@ -1,9 +1,6 @@
-#include "../../Pch.h"
 #include "GPUUploadQueue.h"
-#include "../Device/GraphicsDevice.h"
 #include "../Device/ResourceUploader.h"
 #include "../../Framework/Manager/Asset/TextureManager.h"
-#include "../../Framework/Manager/Asset/MeshManager.h"
 #include "../../Framework/DirectX/Utility/Thread.h"
 
 GPUUploadQueue& GPUUploadQueue::Instance()

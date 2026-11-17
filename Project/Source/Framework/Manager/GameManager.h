@@ -1,7 +1,4 @@
 ﻿#pragma once
-#include "../Manager/Collision/CollisionManager.h"
-#include "../System/JobSystem/JobSystem.h"
-#include "../DirectX/Utility/ClassAssembly.h"
 class RenderSystem;
 class SpriteRenderSystem;
 class TransformSystem;

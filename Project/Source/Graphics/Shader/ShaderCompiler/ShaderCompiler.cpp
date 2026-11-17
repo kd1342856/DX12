@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "ShaderCompiler.h"
-#include "../../../Framework/System/AppPaths/AppPaths.h"
 #include <regex>
 
 Microsoft::WRL::ComPtr<IDxcUtils>          ShaderCompiler::s_pUtils;

@@ -1,11 +1,5 @@
 #pragma once
 
-#include "ContextPool.h"
-#include "ScopedCommandContext.h"
-#include "GraphicsCommandContext.h"
-#include "UploadCommandContext.h"
-#include <memory>
-
 class ContextManager
 {
 public:

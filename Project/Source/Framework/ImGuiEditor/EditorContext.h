@@ -1,5 +1,4 @@
 #pragma once
-#include "../../Graphics/Shader/ShaderSettings.h"
 
 class GameObject;
 

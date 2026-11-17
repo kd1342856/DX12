@@ -1,13 +1,6 @@
-#include "../../../Pch.h"
 #include "NavMeshEditor.h"
-#include "ImGui/imgui.h"
 #include "../../Manager/NavMesh/NavMeshManager.h"
-#include "../Editor/Editor.h"
 #include "../../Manager/Scene/Scene.h"
-#include "../../Manager/GameManager.h"
-#include "../../ECS/Components/Data/CameraData.h"
-#include "../../Manager/Collision/CollisionManager.h"
-#include "../../DirectX/Utility/Input.h"
 #include "../../../Application/Object/Script/System/GameSequence.h"
 
 void NavMeshEditor::Initialize()

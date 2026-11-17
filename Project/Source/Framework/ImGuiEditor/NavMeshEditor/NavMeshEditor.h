@@ -1,5 +1,4 @@
 #pragma once
-#include "../EditorContext.h"
 
 class NavMeshEditor
 {

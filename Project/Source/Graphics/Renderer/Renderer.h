@@ -1,6 +1,4 @@
 ﻿#pragma once
-#include "RenderContext.h"
-#include "../../Framework/ImGuiEditor/EditorContext.h"
 
 class RenderTarget;
 

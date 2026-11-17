@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "ShadowMapArray.h"
 
 bool ShadowMapArray::Create(GraphicsDevice* pGraphicsDevice, UINT resolution, UINT layerCount, bool isCube)

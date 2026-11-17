@@ -1,4 +1,3 @@
-#include "../../Pch.h"
 #include "ResourceLifetimeManager.h"
 
 void ResourceLifetimeManager::DeferDelete(

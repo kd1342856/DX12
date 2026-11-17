@@ -1,7 +1,4 @@
 #pragma once
-#include "../../../../Graphics/Shader/Pipeline/Pipeline.h"
-#include <string>
-#include <vector>
 
 struct ShaderData
 {

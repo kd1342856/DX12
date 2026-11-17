@@ -1,8 +1,5 @@
 #pragma once
 
-#include "../../../../Framework/ECS/Components/Data/NativeScript.h"
-#include <string>
-
 class AutoMirrorComponent : public NativeScript {
 public:
     void Start() override;

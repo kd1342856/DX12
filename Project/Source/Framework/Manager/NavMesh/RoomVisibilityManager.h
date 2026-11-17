@@ -1,10 +1,5 @@
 ﻿#pragma once
 
-#include <vector>
-#include <unordered_map>
-#include <unordered_set>
-#include <cstdint>
-
 class RoomArea;
 class Mesh;
 using Entity = uint32_t;

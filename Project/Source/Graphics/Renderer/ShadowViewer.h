@@ -1,7 +1,4 @@
 #pragma once
-#include "../GPUResource/GPUTexture/GPUTexture.h"
-#include "../Shader/ComputeShader/ComputeShader.h"
-#include "../Shadow/LocalShadowManager.h"
 
 //=============================
 //

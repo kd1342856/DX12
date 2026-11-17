@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "PixelProbe.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
 #include <DirectXPackedVector.h>
 
 namespace

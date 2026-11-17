@@ -1,5 +1,4 @@
 #pragma once
-#include "GPUBuffer.h"
 
 class ConstantBuffer : public GPUBuffer
 {

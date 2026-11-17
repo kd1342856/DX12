@@ -1,8 +1,4 @@
 #pragma once
-#include "Context/ContextManager.h"
-#include <optional>
-#include <mutex>
-#include <vector>
 
 class GraphicsDevice;
 class Texture;

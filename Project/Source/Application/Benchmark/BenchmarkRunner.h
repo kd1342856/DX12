@@ -1,8 +1,5 @@
 #pragma once
 #include "BenchmarkPath.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
-#include "../../Graphics/Renderer/QualitySettings.h"
-#include "../../Graphics/Device/GraphicsDevice.h"
 
 struct TransformData;
 

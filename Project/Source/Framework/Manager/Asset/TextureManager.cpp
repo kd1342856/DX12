@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "TextureManager.h"
-#include "../../../Graphics/Device/GraphicsDevice.h"
 #include "../../../Graphics/GPUUploadQueue/GPUUploadQueue.h"
 
 namespace

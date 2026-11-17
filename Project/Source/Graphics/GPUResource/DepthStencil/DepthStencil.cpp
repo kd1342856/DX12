@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 
 
 bool DepthStencil::Create(GraphicsDevice* pGraphicsDevice, const Math::Vector2& resolution, DepthStencilFormat format, bool bCreateSRV)

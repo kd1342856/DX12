@@ -1,5 +1,4 @@
 #pragma once
-#include "SettingsField.h"
 
 // デバッグビュー。番号はLitShader_PS.hlslのg_DebugViewのswitchと合わせる
 enum class DebugView : int

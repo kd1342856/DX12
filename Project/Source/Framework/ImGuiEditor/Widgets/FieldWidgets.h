@@ -1,7 +1,4 @@
 #pragma once
-#include <functional>
-#include "ImGui/imgui.h"
-#include "../../../Graphics/Shader/SettingsField.h"
 
 //=============================
 //

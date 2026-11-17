@@ -1,14 +1,6 @@
-﻿#include "../../Pch.h"
-#include "OptionMenu.h"
+﻿#include "OptionMenu.h"
 #include "../../Framework/Manager/Audio/AudioManager.h"
-#include "../../Graphics/Shader/ShaderManager/ShaderManager.h"
-#include "../../Framework/System/AppPaths/AppPaths.h"
-#include "../../Graphics/Renderer/QualitySettings.h"
-#include "../../Graphics/Renderer/TemporalAA.h"
 #include "../../Graphics/Renderer/MotionBlur.h"
-#include "../../Graphics/Renderer/RaytracingScene.h"
-#include <imgui.h>
-#include <algorithm>
 
 bool OptionMenu::s_open = false;
 bool OptionMenu::s_justOpened = false;

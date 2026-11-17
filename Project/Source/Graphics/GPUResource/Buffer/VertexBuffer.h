@@ -1,5 +1,4 @@
 #pragma once
-#include "GPUBuffer.h"
 
 class VertexBuffer : public GPUBuffer
 {

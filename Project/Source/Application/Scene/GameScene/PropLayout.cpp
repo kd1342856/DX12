@@ -1,14 +1,6 @@
-﻿#include "../../../Pch.h"
-#include "PropLayout.h"
-#include "../../../Framework/Manager/GameManager.h"
+﻿#include "PropLayout.h"
 #include "../../../Framework/Manager/Scene/Scene.h"
-#include "../../../Framework/Manager/Collision/CollisionShape.h"
-#include "../../../Framework/Object/GameObject.h"
-#include "../../../Framework/DirectX/Utility/Logger.h"
 #include "../../../Framework/Manager/Animation/OpenableAnim.h"
-#include <filesystem>
-#include <functional>
-#include <unordered_set>
 
 namespace
 {

@@ -1,5 +1,4 @@
 #pragma once
-#include <memory>
 // Math namespace is provided via Pch.h or other globally included headers in this framework.
 
 class Mesh;

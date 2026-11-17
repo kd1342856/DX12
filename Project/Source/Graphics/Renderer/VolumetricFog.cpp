@@ -1,9 +1,4 @@
-#include "../../Pch.h"
 #include "VolumetricFog.h"
-#include "DDGIVolume.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../Shader/ShaderSettings.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

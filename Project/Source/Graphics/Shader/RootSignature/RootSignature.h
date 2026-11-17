@@ -1,8 +1,4 @@
 #pragma once
-#include <vector>
-#include <wrl.h>
-#include <d3d12.h>
-#include "../../../Graphics/Device/GraphicsDevice.h"
 
 enum class RangeType {
 	CBV,

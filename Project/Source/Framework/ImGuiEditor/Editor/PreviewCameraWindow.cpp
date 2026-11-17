@@ -1,11 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "../../../Graphics/Renderer/Renderer.h"
-#include "../../../Graphics/GPUResource/RenderTarget/RenderTarget.h"
-#include "../../../Graphics/Device/GraphicsDevice.h"
-#include "../../ECS/Components/Data/CameraData.h"
-#include "../../Manager/GameManager.h"
-
-// 「Preview Camera」ウィンドウ: CameraDataの m_isDebugPreview を立てたカメラのTransformから
+﻿// 「Preview Camera」ウィンドウ: CameraDataの m_isDebugPreview を立てたカメラのTransformから
 // 見た絵を表示するだけの専用ウィンドウ。以前はShaderEditor(Debug Panel)の中に反射RTの生画像を
 // 直接埋め込んでいたが、エディタのフリーカメラを動かすとその反射カメラ自身も一緒に動いてしまい
 // 中身が確認しづらかった。代わりに、普通のGameObject(TransformData+CameraData)をシーンに

@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "ShaderReflection.h"
-#include "../ShaderCompiler/ShaderCompiler.h"
 
 #pragma comment(lib, "dxguid.lib")
 

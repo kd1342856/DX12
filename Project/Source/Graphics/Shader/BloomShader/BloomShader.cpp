@@ -1,8 +1,4 @@
-#include "../../../Pch.h"
-#include "../../../Framework/DirectX/Utility/Profiler.h"
 #include "BloomShader.h"
-#include "../../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Renderer/Renderer.h"
 
 void BloomShader::Create(GraphicsDevice* pGraphicsDevice)
 {

@@ -1,8 +1,4 @@
-#include "../../Pch.h"
 #include "PathTracer.h"
-#include "RaytracingScene.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

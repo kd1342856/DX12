@@ -1,10 +1,6 @@
-﻿#include "../../../Pch.h"
-#include "Profiler.h"
-#include "Logger.h"
+﻿#include "Profiler.h"
 #include "Thread.h"
-#include <windows.h>
 #include <psapi.h>
-#include <d3d12.h>
 
 static void LogGPUProfilerHResultFailure(const char* what, HRESULT hr)
 {

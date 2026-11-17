@@ -1,6 +1,4 @@
-#include "../../Pch.h"
 #include "ResourceStateTracker.h"
-#include "../GPUResource/GPUResource.h"
 
 void ResourceStateTracker::AddResourceState(ID3D12Resource* pResource, D3D12_RESOURCE_STATES initialState)
 {

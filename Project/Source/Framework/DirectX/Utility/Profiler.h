@@ -1,24 +1,5 @@
 ﻿#pragma once
 
-#include <cstdint>
-#include <string>
-#include <string_view>
-#include <vector>
-#include <deque>
-#include <array>
-#include <atomic>
-#include <mutex>
-#include <chrono>
-#include <unordered_map>
-#include <wrl/client.h>
-#include "AllocationCounter.h"
-
-// TRACY_ENABLE をプロジェクトの定義から外すと、Tracyの呼び出しはすべて消える
-#ifdef TRACY_ENABLE
-#include "Tracy/tracy/Tracy.hpp"
-#include "Tracy/tracy/TracyD3D12.hpp"
-#endif
-
 struct ID3D12Device;
 struct ID3D12CommandQueue;
 struct ID3D12GraphicsCommandList;

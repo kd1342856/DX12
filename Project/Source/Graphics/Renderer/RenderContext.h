@@ -1,6 +1,4 @@
 #pragma once
-#include "../GPUResource/CBufferData/CBufferData.h"
-#include "../GPUResource/FrameConstantBufferAllocator/FrameConstantBufferAllocator.h"
 
 struct RenderContext
 {

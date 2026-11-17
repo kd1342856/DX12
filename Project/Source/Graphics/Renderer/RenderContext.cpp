@@ -1,7 +1,4 @@
-﻿#include "../../Pch.h"
-#include "RenderContext.h"
-#include "../GDF/GDF.h"
-#include "../Shader/ShaderManager/ShaderManager.h"
+﻿#include "RenderContext.h"
 
 void RenderContext::BindCamera(int slot)
 {

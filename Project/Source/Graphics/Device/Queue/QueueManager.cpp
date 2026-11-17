@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "QueueManager.h"
 
 bool QueueManager::Init(ID3D12Device* pDevice)

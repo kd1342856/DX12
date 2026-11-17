@@ -1,8 +1,4 @@
-#include "../../Pch.h"
 #include "MotionBlur.h"
-#include "MotionVectors.h"
-#include "../GPUResource/RenderTarget/RenderTarget.h"
-#include "../../Framework/DirectX/Utility/Profiler.h"
 
 namespace
 {

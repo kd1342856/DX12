@@ -1,5 +1,4 @@
-﻿#include "../../../../Pch.h"
-#include "GhostAI.h"
+﻿#include "GhostAI.h"
 #include "../System/StimulusSource.h"
 #include "../System/DoorLock.h"
 #include "../System/HidingSpot.h"
@@ -7,19 +6,11 @@
 #include "../../../../Framework/Manager/Animation/OpenableAnim.h"
 #include "../../../../Framework/Manager/Audio/AudioManager.h"
 #include "../../../../Framework/Manager/Animation/AnimationManager.h"
-#include "../../../../Framework/Object/GameObject.h"
 #include "../System/GameSequence.h"
 #include "../Player/Player.h"
 #include "../Item/PickupItem.h"
-#include "../../../../Framework/Manager/Collision/CollisionManager.h"
 #include "../../../../Framework/Manager/NavMesh/NavMeshManager.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
-#include "../../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../../Framework/DirectX/Utility/Logger.h"
-#include "../../../../Graphics/Shader/ShaderManager/ShaderManager.h"
-#include "../../../../Framework/Manager/Particle/ParticleManager.h"
-#include <functional>
-#include <unordered_set>
 
 REGISTER_COMPONENT(GhostAI);
 

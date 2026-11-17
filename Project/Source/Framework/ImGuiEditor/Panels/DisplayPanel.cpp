@@ -1,10 +1,6 @@
 #include "DisplayPanel.h"
-#include "../EditorContext.h"
-#include "ImGui/imgui.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../Widgets/FieldWidgets.h"
-#include "../../../Graphics/Renderer/QualitySettings.h"
-#include "../../../Graphics/Renderer/Renderer.h"
 #include "../../../Application/UI/OptionMenu.h"
 
 namespace

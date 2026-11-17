@@ -1,10 +1,4 @@
 #pragma once
-#include <vector>
-#include <wrl.h>
-#include <dxcapi.h>
-#include <d3d12.h>
-#include "../RootSignature/RootSignature.h"
-#include "../../../Graphics/Device/GraphicsDevice.h"
 
 enum class CullMode {
 	None = D3D12_CULL_MODE_NONE,

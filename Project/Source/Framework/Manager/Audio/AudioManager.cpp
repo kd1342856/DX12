@@ -1,5 +1,4 @@
-﻿#include "../../../Pch.h"
-#include "AudioManager.h"
+﻿#include "AudioManager.h"
 
 void AudioManager::Init() {
     DirectX::AUDIO_ENGINE_FLAGS eflags = DirectX::AudioEngine_Default;

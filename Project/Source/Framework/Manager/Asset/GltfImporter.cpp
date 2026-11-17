@@ -1,4 +1,3 @@
-#include "../../../Pch.h"
 #include "GltfImporter.h"
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
@@ -9,7 +8,6 @@
 #else
 #pragma comment(lib, "assimp-vc143-mt.lib")
 #endif
-#include "../../../Graphics/Geometry/Model/Model.h"
 #include "AssetManager.h"
 #include "MaterialManager.h"
 #include "ModelMeta.h"

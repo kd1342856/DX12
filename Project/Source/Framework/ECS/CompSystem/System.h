@@ -1,10 +1,4 @@
 #pragma once
-#include <typeindex>
-#include <vector>
-#include <unordered_map>
-#include <set>
-#include <memory>
-#include <cassert>
 
 // =============================================
 // SystemŠî”Õ

@@ -1,12 +1,8 @@
-﻿#include "../../../../Pch.h"
-#include "LightSwitch.h"
+﻿#include "LightSwitch.h"
 #include "StimulusSource.h"
-#include "../../../../Framework/Object/GameObject.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
 #include "../../../../Framework/Manager/Audio/AudioManager.h"
 #include "../../../../Graphics/Shader/PhotometricUnits.h"
-#include <functional>
-#include <sstream>
 
 REGISTER_COMPONENT(LightSwitch);
 

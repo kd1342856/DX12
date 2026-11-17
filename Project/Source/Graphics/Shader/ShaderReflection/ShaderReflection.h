@@ -1,10 +1,4 @@
 #pragma once
-#include <d3d12.h>
-#include <dxcapi.h>
-#include <d3d12shader.h>
-#include <wrl.h>
-#include <string>
-#include <vector>
 
 enum class ShaderBindingType {
 	CBV,

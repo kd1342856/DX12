@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "RoomArea.h"
-#include <vector>
 
 class GhostAI;
 

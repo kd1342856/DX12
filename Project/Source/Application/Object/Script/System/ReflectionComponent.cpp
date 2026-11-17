@@ -1,12 +1,6 @@
-﻿#include "../../../../Pch.h"
-#include "ReflectionComponent.h"
-#include "../../../../Framework/ImGuiEditor/Editor/Editor.h"
-#include "../../../../Framework/Manager/GameManager.h"
-#include "../../../../Framework/Manager/Collision/CollisionManager.h"
+﻿#include "ReflectionComponent.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
-#include "../../../../Framework/Object/GameObject.h"
 #include "../Player/Player.h"
-#include <functional>
 
 REGISTER_COMPONENT(ReflectionComponent);
 

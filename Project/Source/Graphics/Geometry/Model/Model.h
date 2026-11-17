@@ -1,7 +1,5 @@
 ﻿#pragma once
 
-#include <unordered_set>
-#include "../../../Framework/Manager/Asset/AssetHandle.h"
 class Mesh;
 struct AnimationData;
 class ModelData

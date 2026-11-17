@@ -1,14 +1,7 @@
 #pragma once
-#include <vector>
-#include <string>
-#include <DirectXCollision.h>
-#include "AssetHandle.h"
-#include "../../../Graphics/Geometry/Mesh/MeshData/MeshData.h"
 
 class Texture;
 class Material;
-
-#include "../../../Framework/ECS/Components/Data/AnimationData.h"
 
 struct AssetMeshData
 {

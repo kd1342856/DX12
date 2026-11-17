@@ -1,8 +1,4 @@
 #pragma once
-#include <random>
-#include "../GPUResource/GPUTexture/GPUTexture.h"
-#include "../GPUResource/CBufferData/CBufferData.h"
-#include "../Shader/ComputeShader/ComputeShader.h"
 
 //=============================
 //

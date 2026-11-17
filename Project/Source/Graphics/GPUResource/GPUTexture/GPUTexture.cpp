@@ -1,6 +1,4 @@
-#include "../../../Pch.h"
 #include "GPUTexture.h"
-#include "../../Device/ResourceStateTracker.h"
 
 bool GPUTexture::Create(const GPUTextureDesc& desc)
 {

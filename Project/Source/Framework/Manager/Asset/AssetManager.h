@@ -1,10 +1,5 @@
 #pragma once
-#include <string>
-#include <vector>
-#include <mutex>
-#include <functional>
 #include "LoadModelOption.h"
-#include "MeshManager.h"
 #include "TextureManager.h"
 #include "MaterialManager.h"
 #include "AnimationAssetManager.h"

@@ -1,10 +1,5 @@
 ﻿#pragma once
-#include <algorithm>
-#include <vector>
-#include "../../../../Graphics/Shader/ShaderManager/ShaderManager.h"
 #include "../../../../Graphics/Shader/PhotometricUnits.h"
-#include "../../../../Graphics/Shadow/LocalShadowManager.h"
-#include "../../../Manager/Collision/CollisionManager.h"
 
 // PointLightDataを持つエンティティを毎フレーム集めてShaderManagerへ送るシステム。
 // - フリッカー(明滅)はここでCPU側に計算し、送るColorに反映させる(シェーダー側は

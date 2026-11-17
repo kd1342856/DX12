@@ -1,8 +1,5 @@
-#include "../../../Pch.h"
 #include "SkyShader.h"
 
-#include "../../GDF/GDF.h"
-#include "../../Renderer/RenderContext.h"
 #include "../../../Framework/Manager/Asset/TextureManager.h"
 
 void SkyShader::Create(GraphicsDevice* pGraphicsDevice)

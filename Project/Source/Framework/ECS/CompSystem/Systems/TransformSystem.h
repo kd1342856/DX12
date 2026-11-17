@@ -1,5 +1,4 @@
 #pragma once
-#include "../../../Object/GameObject.h"
 
 class TransformSystem : public SystemBase {
 public:

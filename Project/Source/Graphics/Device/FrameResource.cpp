@@ -1,7 +1,4 @@
-#include "../../Pch.h"
 #include "FrameResource.h"
-#include "Frame/FrameManager.h"
-#include "../Graphics.h"
 
 bool FrameResource::Init(GraphicsDevice* pDevice)
 {
