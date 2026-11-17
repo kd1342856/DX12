@@ -1,6 +1,5 @@
 ﻿#pragma once
-#include "../SceneBase.h"
-#include "../../../Framework/Manager/Scene/Scene.h"
+#include "../../../Framework/Manager/Scene/SceneBase.h"
 #include "../../../Graphics/Renderer/RenderGraph.h"
 
 class GameScene : public SceneBase

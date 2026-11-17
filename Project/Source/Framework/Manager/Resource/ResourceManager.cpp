@@ -1,4 +1,5 @@
 #include "../Asset/AssetManager.h"
+#include "../Asset/LoadModelOption.h"
 #include "../../../Graphics/GPUUploadQueue/GPUUploadQueue.h"
 
 std::shared_ptr<ModelData> ResourceManager::LoadModelAsync(const std::string& filepath, bool mergeMeshes) {

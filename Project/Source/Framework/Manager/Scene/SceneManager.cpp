@@ -1,5 +1,9 @@
 ﻿#include "SceneManager.h"
+#include "SceneBase.h"
 #include "../../../Application/Object/Script/System/GameSequence.h"
+
+SceneManager::SceneManager() = default;
+SceneManager::~SceneManager() = default;
 
 void SceneManager::Init()
 {

@@ -135,8 +135,8 @@ static void GenerateScriptFiles(const std::string& name, const std::string& path
 
     std::ofstream hout(hFile);
     if (hout.is_open()) {
-        hout << "#pragma once\n";
-        hout << "#include \"../../../Framework/ECS/Components/Data/NativeScriptData.h\"\n\n";
+        // NativeScript は Pch.h で読み込み済みなので、.h に Include は書かない
+        hout << "#pragma once\n\n";
         hout << "class " << name << " : public NativeScript {\n";
         hout << "public:\n";
         hout << "    void Start() override;\n";
@@ -147,7 +147,7 @@ static void GenerateScriptFiles(const std::string& name, const std::string& path
 
     std::ofstream cout(cppFile);
     if (cout.is_open()) {
-        cout << "#include \"../../../Pch.h\"\n";
+        // Pch.h は全ての .cpp に自動で読み込まれるので書かない
         cout << "#include \"" << name << ".h\"\n\n";
         cout << "void " << name << "::Start() {\n}\n\n";
         cout << "void " << name << "::Update() {\n}\n\n";

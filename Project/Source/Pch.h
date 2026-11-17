@@ -129,7 +129,7 @@
 // =============================================
 // ログ等の出力先(Saved)を解決する。上のassertマクロがこれを使う
 #include "Framework/System/AppPaths/AppPaths.h"
-#include "Framework/System.h"
+#include "Framework/DirectX/Utility/Utility.h"
 
 // =============================================
 // Graphics
@@ -187,7 +187,6 @@
 #include "Framework/Manager/GameManager.h"
 #include "Framework/Manager/Particle/ParticleManager.h"
 #include "Framework/ECS/Components/Data/NativeScript.h"
-#include "Application/Object/Script/System/ReflectionComponent.h"
 #include "Framework/Object/Object.h"
 #include "Framework/Object/GameObject.h"
 

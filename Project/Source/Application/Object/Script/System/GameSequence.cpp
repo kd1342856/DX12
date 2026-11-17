@@ -1,4 +1,5 @@
 ﻿#include "GameSequence.h"
+#include "RoomArea.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
 #include "../../../../Framework/Manager/Scene/SceneManager.h"
 #include "../Ghost/GhostAI.h"

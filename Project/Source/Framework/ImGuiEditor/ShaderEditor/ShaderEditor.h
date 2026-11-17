@@ -1,26 +1,15 @@
 #pragma once
-#include "../IEditorPanel.h"
-#include "../Panels/DebugPanel.h"
-#include "../Panels/LightingPanel.h"
-#include "../Panels/ShadowPanel.h"
-#include "../Panels/SSAOPanel.h"
-#include "../Panels/MaterialPanel.h"
-#include "../Panels/RendererPanel.h"
-#include "../Panels/PostProcessPanel.h"
-#include "../Panels/FogPanel.h"
-#include "../Panels/ShaderReloadPanel.h"
-#include "../Panels/ShaderSettingsPanel.h"
-#include "../Panels/PinnedPanel.h"
-#include "../Panels/MeasurePanel.h"
-#include "../Panels/BufferViewPanel.h"
-#include "../Panels/DisplayPanel.h"
-#include "../Panels/ShadowViewPanel.h"
+
+class IEditorPanel;
 
 // シェーダーエディター。パネルを1つのウィンドウに並べ、「ウィンドウ」メニューから選んだパネルは
 // 別のウィンドウに出す(ドッキングできる)。出したパネルはエディターの設定(EditorSettings.json)に覚える
 class ShaderEditor
 {
 public:
+    ShaderEditor();
+    ~ShaderEditor();
+
     void Initialize();
     void Draw(EditorContext& ctx);
 

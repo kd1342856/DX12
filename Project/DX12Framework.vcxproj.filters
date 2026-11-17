@@ -387,6 +387,27 @@
     <ClCompile Include="..\Library\Tracy\TracyClient.cpp">
       <Filter>Library\Tracy</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Application\Object\Script\System\HidingSpot.cpp">
+      <Filter>Source\Application\Object\Script\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\AnimationSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\LightSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\ScriptSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\CameraSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\TransformSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\RenderSystem.cpp">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Application\Object\Script\Player\Player.cpp">
       <Filter>Source\Application\Object\Script\Player</Filter>
     </ClCompile>
@@ -881,6 +902,15 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Framework\ECS\CompSystem\Systems\Systems.h">
+      <Filter>Source\Framework\ECS\CompSystem\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Graphics\Shader\PostProcessShaders.h">
+      <Filter>Source\Graphics\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Graphics\Renderer\RenderFeatures.h">
+      <Filter>Source\Graphics\Renderer</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Application\Object\Script\Player\Player.h">
       <Filter>Source\Application\Object\Script\Player</Filter>
     </ClInclude>
@@ -925,9 +955,6 @@
     </ClInclude>
     <ClInclude Include="Source\Application\UI\OptionMenu.h">
       <Filter>Source\Application\UI</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Application\Scene\SceneBase.h">
-      <Filter>Source\Application\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\DirectX\Utility\ClassAssembly.h">
       <Filter>Source\Framework\DirectX\Utility</Filter>
@@ -1126,9 +1153,6 @@
     </ClInclude>
     <ClInclude Include="Source\Framework\Object\Object.h">
       <Filter>Source\Framework\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Framework\System.h">
-      <Filter>Source\Framework</Filter>
     </ClInclude>
     <ClInclude Include="Source\Graphics\Device\GraphicsDevice.h">
       <Filter>Source\Graphics\Device</Filter>

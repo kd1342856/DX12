@@ -161,6 +161,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Framework\ECS\CompSystem\Systems\Systems.h" />
+    <ClInclude Include="Source\Graphics\Shader\PostProcessShaders.h" />
+    <ClInclude Include="Source\Graphics\Renderer\RenderFeatures.h" />
     <ClInclude Include="Source\Application\Object\Script\Player\Player.h" />
     <ClInclude Include="Source\Application\Object\Script\Item\ItemTypes.h" />
     <ClInclude Include="Source\Application\Object\Script\Item\PickupItem.h" />
@@ -176,7 +179,6 @@
     <ClInclude Include="Source\Application\Scene\ResultScene\ResultScene.h" />
     <ClInclude Include="Source\Application\Scene\TitleScene\TitleScene.h" />
     <ClInclude Include="Source\Application\UI\OptionMenu.h" />
-    <ClInclude Include="Source\Application\Scene\SceneBase.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\ClassAssembly.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\EngineSettings.h" />
     <ClInclude Include="Source\Framework\DirectX\Utility\Input.h" />
@@ -243,7 +245,6 @@
     <ClInclude Include="Source\Framework\Manager\GameManager.h" />
     <ClInclude Include="Source\Framework\Object\GameObject.h" />
     <ClInclude Include="Source\Framework\Object\Object.h" />
-    <ClInclude Include="Source\Framework\System.h" />
     <ClInclude Include="Source\Graphics\Device\GraphicsDevice.h" />
     <ClInclude Include="Source\Graphics\Renderer\Renderer.h" />
     <ClInclude Include="Source\Graphics\Renderer\QualitySettings.h" />
@@ -394,6 +395,13 @@
       <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ProgramDatabase</DebugInformationFormat>
       <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">ProgramDatabase</DebugInformationFormat>
     </ClCompile>
+    <ClCompile Include="Source\Application\Object\Script\System\HidingSpot.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\AnimationSystem.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\LightSystem.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\ScriptSystem.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\CameraSystem.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\TransformSystem.cpp" />
+    <ClCompile Include="Source\Framework\ECS\CompSystem\Systems\RenderSystem.cpp" />
     <ClCompile Include="Source\Application\Object\Script\Player\Player.cpp" />
     <ClCompile Include="Source\Application\Object\Script\Item\PickupItem.cpp" />
     <ClCompile Include="Source\Application\Object\Script\System\StimulusSource.cpp" />

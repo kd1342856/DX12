@@ -1,7 +1,6 @@
 ﻿#pragma once
-#include "../System/RoomArea.h"
-#include "../../../../Framework/Manager/Audio/AudioManager.h"
 
+class RoomArea;
 class StimulusSource;
 
 class GhostAI : public NativeScript {

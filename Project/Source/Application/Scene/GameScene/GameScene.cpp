@@ -1,34 +1,23 @@
 ﻿#include "GameScene.h"
 #include "PropLayout.h"
 #include "../../Benchmark/BenchmarkRunner.h"
-#include "../../../Framework/ECS/CompSystem/SpriteRenderSystem/SpriteRenderSystem.h"
-#include "../../../Framework/ECS/CompSystem/Systems/TransformSystem.h"
-#include "../../../Framework/ECS/CompSystem/Systems/CameraSystem.h"
-#include "../../../Framework/ECS/CompSystem/Systems/AnimationSystem.h"
-#include "../../Object/Script/Player/Player.h"
-#include "../../../Framework/Manager/NavMesh/NavMeshManager.h"
-#include "../../Object/Script/System/GameSequence.h"
-#include "../../Object/Script/Ghost/GhostAI.h"
-#include "../../Object/Script/System/RoomArea.h"
-#include "../../../Framework/ECS/CompSystem/Systems/ScriptSystem.h"
-#include "../../../Graphics/Shader/PostProcessShader/PostProcessShader.h"
-#include "../../../Graphics/Shader/BloomShader/BloomShader.h"
-#include "../../../Graphics/Shader/GodRaysShader/GodRaysShader.h"
-#include "../../../Graphics/Shader/SSAOShader/SSAOShader.h"
-#include "../../../Graphics/Shader/SSROpaqueShader/SSROpaqueShader.h"
-#include "../../../Framework/ECS/CompSystem/Systems/LightSystem.h"
-#include "../../../Graphics/Renderer/AutoExposure.h"
-#include "../../../Graphics/Renderer/PixelProbe.h"
-#include "../../../Graphics/Renderer/ReferenceCompare.h"
-#include "../../../Graphics/Renderer/BufferViewer.h"
-#include "../../../Graphics/Renderer/MaterialPreview.h"
-#include "../../../Graphics/Renderer/ShadowViewer.h"
-#include "../../../Graphics/Renderer/ProbeViewer.h"
-#include "../../../Graphics/Renderer/MotionBlur.h"
-#include "../../../Graphics/Renderer/VolumetricFog.h"
-#include "../../../Graphics/Renderer/PathTracer.h"
-#include "../../../Framework/Manager/Audio/AudioManager.h"
 #include "../../UI/OptionMenu.h"
+
+// ゲームのスクリプト
+#include "../../Object/Script/Player/Player.h"
+#include "../../Object/Script/Ghost/GhostAI.h"
+#include "../../Object/Script/System/GameSequence.h"
+#include "../../Object/Script/System/RoomArea.h"
+
+// Framework
+#include "../../../Framework/Manager/Scene/Scene.h"
+#include "../../../Framework/Manager/NavMesh/NavMeshManager.h"
+#include "../../../Framework/Manager/Audio/AudioManager.h"
+#include "../../../Framework/ECS/CompSystem/Systems/Systems.h"
+
+// Graphics
+#include "../../../Graphics/Shader/PostProcessShaders.h"
+#include "../../../Graphics/Renderer/RenderFeatures.h"
 
 void GameScene::Init()
 {

@@ -1,4 +1,8 @@
 #include "AssetManager.h"
+#include "LoadModelOption.h"
+#include "TextureManager.h"
+#include "MaterialManager.h"
+#include "AnimationAssetManager.h"
 #include "GltfImporter.h"
 #include "AssetImporter.h"
 #include "../../../Graphics/GPUUploadQueue/GPUUploadQueue.h"

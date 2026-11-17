@@ -1,7 +1,25 @@
 #include "ShaderEditor.h"
+#include "../Panels/DebugPanel.h"
+#include "../Panels/LightingPanel.h"
+#include "../Panels/ShadowPanel.h"
+#include "../Panels/SSAOPanel.h"
+#include "../Panels/MaterialPanel.h"
+#include "../Panels/RendererPanel.h"
+#include "../Panels/PostProcessPanel.h"
+#include "../Panels/FogPanel.h"
+#include "../Panels/ShaderReloadPanel.h"
+#include "../Panels/ShaderSettingsPanel.h"
+#include "../Panels/PinnedPanel.h"
+#include "../Panels/MeasurePanel.h"
+#include "../Panels/BufferViewPanel.h"
+#include "../Panels/DisplayPanel.h"
+#include "../Panels/ShadowViewPanel.h"
 #include "../Widgets/SettingsFieldUI.h"
 #include "../EditorPreferences.h"
 #include "../../../Graphics/Shader/ShaderSettingsIO/ShaderSettingsIO.h"
+
+ShaderEditor::ShaderEditor() = default;
+ShaderEditor::~ShaderEditor() = default;
 
 void ShaderEditor::Initialize()
 {

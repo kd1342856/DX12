@@ -1,4 +1,5 @@
 #include "AutoMirrorComponent.h"
+#include "ReflectionComponent.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
 
 REGISTER_COMPONENT(AutoMirrorComponent);

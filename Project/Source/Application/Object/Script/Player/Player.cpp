@@ -1,5 +1,6 @@
 ﻿#include "Player.h"
 #include "../../../../Framework/Manager/Animation/AnimationManager.h"
+#include "../../../../Framework/Manager/Audio/AudioManager.h"
 #include "../../../../Framework/Manager/Scene/Scene.h"
 #include "../System/GameSequence.h"
 #include "../System/RoomArea.h"

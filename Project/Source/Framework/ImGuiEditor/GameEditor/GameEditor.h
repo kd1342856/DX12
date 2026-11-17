@@ -1,9 +1,13 @@
 #pragma once
-#include "../IEditorPanel.h"
+
+class IEditorPanel;
 
 class GameEditor
 {
 public:
+    GameEditor();
+    ~GameEditor();
+
     void Initialize();
     void Draw(EditorContext& ctx);
 private:

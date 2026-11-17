@@ -1,5 +1,6 @@
 #pragma once
-#include "./SceneBase.h"
+
+class SceneBase;
 
 // フェード状態
 enum class FadeState
@@ -34,8 +35,8 @@ public:
     void SetCurrentSceneWithoutFade(std::unique_ptr<SceneBase> scene);
 
 private:
-    SceneManager() = default;
-    ~SceneManager() = default;
+    SceneManager();
+    ~SceneManager();
 
     std::unique_ptr<SceneBase> m_currentScene;
     std::unique_ptr<SceneBase> m_nextScene;

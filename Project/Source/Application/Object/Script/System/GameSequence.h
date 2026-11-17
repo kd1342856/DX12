@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "RoomArea.h"
 
+class RoomArea;
 class GhostAI;
 
 class GameSequence : public NativeScript {

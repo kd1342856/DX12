@@ -1,5 +1,6 @@
 #pragma once
-#include "LoadModelOption.h"
+
+struct LoadModelOption;
 
 // Forward declaration for transitional compatibility
 class ModelData;

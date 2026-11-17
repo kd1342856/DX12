@@ -1,11 +1,8 @@
 #pragma once
-#include "LoadModelOption.h"
-#include "TextureManager.h"
-#include "MaterialManager.h"
-#include "AnimationAssetManager.h"
 
 // Forward declaration
 class GraphicsDevice;
+struct LoadModelOption;
 class ModelData;
 
 class AssetManager

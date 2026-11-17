@@ -1,4 +1,5 @@
 ﻿#include "GhostAI.h"
+#include "../System/RoomArea.h"
 #include "../System/StimulusSource.h"
 #include "../System/DoorLock.h"
 #include "../System/HidingSpot.h"

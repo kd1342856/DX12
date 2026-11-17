@@ -1,5 +1,5 @@
 #pragma once
-#include "../../Source/Framework/Window/Window.h"
+#include "../Framework/Window/Window.h"
 
 class Application
 {

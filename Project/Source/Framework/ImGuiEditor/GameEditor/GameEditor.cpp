@@ -1,4 +1,8 @@
 #include "GameEditor.h"
+#include "../IEditorPanel.h"
+
+GameEditor::GameEditor() = default;
+GameEditor::~GameEditor() = default;
 
 void GameEditor::Initialize()
 {
