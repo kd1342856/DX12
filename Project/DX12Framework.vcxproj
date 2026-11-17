@@ -82,7 +82,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>Pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>Pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui;$(MSBuildProjectDirectory)\Source</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -104,7 +104,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>Pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>Pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui;$(MSBuildProjectDirectory)\Source</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -126,7 +126,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>Pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>Pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui;$(MSBuildProjectDirectory)\Source</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -148,7 +148,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>Pch.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>Pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\Library;$(MSBuildProjectDirectory)\..\Library\assimp\include;$(MSBuildProjectDirectory)\..\Library\recastnavigation\include;$(MSBuildProjectDirectory)\..\Library\ImGui;$(MSBuildProjectDirectory)\Source</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
