@@ -8,12 +8,6 @@
 
 // ECS
 #include "Entity/Entity.h"
-
-// ここから先は assert が標準のものに戻る(Pch.h の assert マクロが効くのは Entity.h まで)。
-// 以前は ComponentManager.h と System.h が <cassert> を読み込んでいて同じ動きになっていたので、
-// 動作を変えないために残している。
-#include <cassert>
-
 #include "ComponentManager.h"
 #include "CompSystem/System.h"
 #include "ECSCommandBuffer.h"
